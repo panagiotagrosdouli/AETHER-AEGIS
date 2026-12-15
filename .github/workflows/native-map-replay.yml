@@ -1,0 +1,46 @@
+name: Replay actual native SLAM map with AETHER planner
+on:
+  push:
+    branches: [research/native-map-replay]
+    paths:
+      - '.github/workflows/native-map-replay.yml'
+      - 'scripts/replay_slam_map.py'
+      - 'tests/test_slam_map_replay.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap ros-jazzy-nav-msgs
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run actual adapter tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -p test_slam_map_replay.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-ground-49490416145-1
+          run-id: 49490416145
+          github-token: ${{ github.token }}
+          path: recorded-run
+      - name: Read recorded map and plan messages
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          PYTHONPATH=src python3 scripts/replay_slam_map.py recorded-run/upstream/aegis-vio/results/dynamic/vio-vio-true-structureless-enriched/bag --output replay-evidence/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-map-replay-${{ github.run_id }}
+          path: replay-evidence/
+          if-no-files-found: warn
+          retention-days: 7

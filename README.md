@@ -3,9 +3,15 @@
 **Uncertainty-aware autonomous robotics · Research integration framework**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)
-[![Scope](https://img.shields.io/badge/Scope-offline%20research-blue)](docs/ARCHITECTURE.md)
+[![Scope](https://img.shields.io/badge/Scope-native%20simulation%20research-blue)](docs/ARCHITECTURE.md)
 
 A modular research workspace for connecting state-estimation health, environmental belief, motion planning and mission energy assessment. The underlying scientific question is whether joint uncertainty-conditioned decisions improve autonomy under degraded sensing and resource constraints.
+
+## Native simulation evidence
+
+**Verified ground-robot mission:** [ROS 2 Jazzy / Gazebo / SLAM Toolbox / Nav2 / VIO / RViz2 run 49490416145](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145). Goal error 0.115 m, sampled dynamic clearance 0.111 m, 244 accepted visual updates. The central recorded-bag audit passed. See the [evidence report](docs/NATIVE_GROUND_EVIDENCE.md) and [machine-readable audit](evidence/native_ground_49490416145.json) for the wheel-odometry comparison and limitations.
+
+The original recording (MCAP, actual desktop video, logs) is available in the [workflow artifact](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) until its configured expiry on 22 December 2026. A separate [native PX4 / concurrent RTAB-Map experiment](docs/NATIVE_AERIAL_SIMULATION.md) has not yet been verified. New map replay and controlled dropout experiments are in progress, not validated.
 
 ## Phase 1 — executable offline foundation
 
@@ -60,4 +66,4 @@ The default scenarios are nominal, wind-cost increase, pose dropout, combined st
 
 ## Research boundaries
 
-Actual VIO, 3D SLAM, PX4, Gazebo and real hardware are not integrated in this version. All future interfaces require independent verification of timestamps, frames, units, provenance and scientific validity. Do not use this package to command physical robots. No license grant is asserted until the repository owner selects one.
+The repository now orchestrates a verified upstream ground-robot native baseline. Its central planner has not yet controlled a native robot, and aerial joint autonomy and full 3D SLAM integration remain unvalidated. Real hardware is outside scope. All future interfaces require independent verification of timestamps, frames, units, provenance and scientific validity. Do not use this package to command physical robots. No license grant is asserted until the repository owner selects one.

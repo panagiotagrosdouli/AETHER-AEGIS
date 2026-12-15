@@ -1,7 +1,7 @@
 name: Native ROS 2 SLAM desktop evidence
 on:
   push:
-    branches: [research/native-ros2-slam]
+    branches: [research/native-ros2-slam, research/native-map-replay]
     paths:
       - '.github/workflows/native-ros2-slam.yml'
       - 'scripts/audit_native_ground.py'
@@ -24,7 +24,7 @@ jobs:
       run:
         shell: bash
     env:
-      SCENARIO: ${{ inputs.scenario || 'dynamic' }}
+      SCENARIO: ${{ inputs.scenario || (github.ref_name == 'research/native-map-replay' && 'recovery' || 'dynamic') }}
       AEGIS_REVISION: 98ecceb7e2e72efe610da8972817dbfbe854e49d
     steps:
       - name: Install official ROS 2 and native simulator packages
