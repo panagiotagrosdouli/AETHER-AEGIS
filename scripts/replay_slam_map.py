@@ -5,6 +5,7 @@ from math import atan2, cos, floor, hypot, isfinite, sin
 from pathlib import Path
 
 from aether_aegis.voxel import VoxelMap
+from aether_aegis.footprint import erode_free
 
 
 def world_cell(x, y, origin, resolution):
@@ -50,7 +51,7 @@ def stamp(msg):
     return msg.header.stamp.sec*10**9 + msg.header.stamp.nanosec
 
 
-def read_bag(path):
+def read_bag(path, footprint_radius_m=0.):
     import rosbag2_py
     from rclpy.serialization import deserialize_message
     from rosidl_runtime_py.utilities import get_message
@@ -72,8 +73,10 @@ def read_bag(path):
             if not all(isfinite(v) for v in (q.x,q.y,q.z,q.w)) or abs(q.x)>1e-5 or abs(q.y)>1e-5 or abs(hypot(q.z,q.w)-1)>1e-5:
                 raise ValueError('Nonplanar or invalid map orientation')
             origin = (p.x,p.y,atan2(2*q.w*q.z,1-2*q.z*q.z))
-            latest = (msg.header.frame_id,stamp(msg),receipt_ns,origin,msg.info.resolution,
-                      map_model(msg.info.width,msg.info.height,msg.data))
+            grid = map_model(msg.info.width,msg.info.height,msg.data)
+            if footprint_radius_m:
+                grid.free = erode_free(grid.free, msg.info.resolution, footprint_radius_m)
+            latest = (msg.header.frame_id,stamp(msg),receipt_ns,origin,msg.info.resolution,grid)
             continue
         row = {'plan_stamp_ns':stamp(msg),'receipt_ns':receipt_ns}
         if latest is None or latest[2] > receipt_ns or not compatible(latest[0],latest[1],msg.header.frame_id,stamp(msg)):
