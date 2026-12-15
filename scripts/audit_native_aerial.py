@@ -10,30 +10,67 @@ class OrderedReturn:
     def __init__(self):
         self.outbound = self.direct = self.rtl = self.home = False
         self.airborne_ns = []
+        self._armed = False
+        self._aborted = False
+        self._last_mode_rtl = None
+        self._last_ns = None
+
+    def _time(self, time_ns):
+        if type(time_ns) is not int or time_ns < 0:
+            raise ValueError('Invalid receipt timestamp')
+        if self._last_ns is not None and time_ns < self._last_ns:
+            raise ValueError('Nonmonotonic mission receipt timestamps')
+        self._last_ns = time_ns
 
     def state(self, time_ns, x, y, z, armed, source):
-        if source != 'px4_sitl' or not all(isfinite(v) for v in (x, y, z)):
+        self._time(time_ns)
+        if source != 'px4_sitl' or type(armed) is not bool or not all(isfinite(v) for v in (x, y, z)):
+            return
+        if self.home:
             return
         distance = hypot(x, y)
-        if armed and z >= 2:
+        if armed and not self._armed:
+            self._aborted = False
+            self.outbound = self.direct = self.rtl = False
+            self.airborne_ns.clear()
+        if armed and not self._aborted and z >= 2:
             self.airborne_ns.append(time_ns)
             if distance >= 10:
                 self.outbound = True
-        if self.rtl and not armed and distance <= 5 and abs(z) <= 1.5:
-            self.home = True
+        if self._armed and not armed:
+            if self.rtl and distance <= 5 and abs(z) <= 1.5:
+                self.home = True
+            else:
+                self.outbound = self.direct = self.rtl = False
+                self.airborne_ns.clear()
+        self._armed = armed
 
-    def decision(self, action):
-        self.direct |= self.outbound and action == 'RETURN_HOME_DIRECT'
+    def decision(self, action, time_ns):
+        self._time(time_ns)
+        if self.home or not self._armed or self._aborted:
+            return
+        if action in ('ABORT_MISSION', 'EMERGENCY_LAND'):
+            self._aborted = True
+            self.outbound = self.direct = self.rtl = False
+            self.airborne_ns.clear()
+        elif self.outbound and action == 'RETURN_HOME_DIRECT':
+            self.direct = True
 
-    def mode(self, is_rtl):
-        self.rtl |= self.direct and is_rtl
+    def mode(self, is_rtl, time_ns):
+        self._time(time_ns)
+        if self.home:
+            return
+        # A repeated pre-existing RTL state cannot establish a post-decision transition.
+        if self._armed and self.direct and is_rtl and self._last_mode_rtl is False:
+            self.rtl = True
+        self._last_mode_rtl = is_rtl
 
 
 def associated_count(samples, reference, tolerance_ns=500_000_000):
-    """Bag receipt-time association, not hardware or sensor-clock synchronization."""
-    reference = sorted(reference)
+    """Unique bag receipt-time associations, not sensor-clock synchronization."""
+    reference = sorted(set(reference))
     count = 0
-    for t in samples:
+    for t in set(samples):
         i = bisect_left(reference, t)
         if any(abs(reference[j] - t) <= tolerance_ns for j in (i - 1, i) if 0 <= j < len(reference)):
             count += 1
@@ -48,7 +85,8 @@ def gate(progress, odom_times, cloud_times, probe, status, capture, video_presen
         errors.append('insufficient airborne SLAM odometry receipt-time matches')
     if associated_count(cloud_times, progress.airborne_ns) < 1:
         errors.append('no airborne nonempty SLAM cloud receipt-time match')
-    if probe.get('passed') is not True or probe.get('max_cloud_points', 0) < 100:
+    points = probe.get('max_cloud_points', 0)
+    if probe.get('passed') is not True or type(points) is not int or points < 100:
         errors.append('upstream RGB-D perception gate failed')
     if status.get('flight') != '0' or status.get('perception') != '0':
         errors.append('upstream concurrent mission failed')
@@ -57,6 +95,12 @@ def gate(progress, odom_times, cloud_times, probe, status, capture, video_presen
     if not native_logs:
         errors.append('native PX4 ULog absent')
     return errors
+
+
+def valid_ulog(path):
+    with path.open('rb') as stream:
+        header = stream.read(16)
+        return len(header) == 16 and header[:8] == b'ULog\x01\x12\x35\x01' and bool(stream.read(1))
 
 
 def inspect_bag(path):
@@ -84,9 +128,9 @@ def inspect_bag(path):
         if topic == '/uav/state':
             progress.state(receipt_ns, msg.x, msg.y, msg.z, msg.armed, msg.source)
         elif topic == '/uav/mission_supervisor/decision':
-            progress.decision(msg.action)
+            progress.decision(msg.action, receipt_ns)
         elif topic == '/fmu/out/vehicle_status_v1':
-            progress.mode(msg.nav_state == VehicleStatus.NAVIGATION_STATE_AUTO_RTL)
+            progress.mode(msg.nav_state == VehicleStatus.NAVIGATION_STATE_AUTO_RTL, receipt_ns)
         elif topic == '/uav/slam/odom':
             p = msg.pose.pose.position
             if all(isfinite(v) for v in (p.x, p.y, p.z)):
@@ -114,7 +158,7 @@ def main():
         status = dict(line.split('=', 1) for line in (root / 'evidence/status.txt').read_text().splitlines())
         capture = dict(line.split('=', 1) for line in (root / 'capture-status.txt').read_text().splitlines())
         video = (root / 'candidate.mp4').is_file() and (root / 'candidate.mp4').stat().st_size > 0
-        logs = [x for x in (root / 'native-px4').rglob('*.ulg') if x.stat().st_size > 0]
+        logs = [x for x in (root / 'native-px4').rglob('*.ulg') if valid_ulog(x)]
         out.update({'errors': gate(p, odom, cloud, probe, status, capture, video, logs),
                     'ordered_home_disarm': p.home, 'airborne_state_samples': len(p.airborne_ns),
                     'airborne_odom_matches': associated_count(odom, p.airborne_ns),
