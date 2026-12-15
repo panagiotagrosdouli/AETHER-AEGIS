@@ -1,0 +1,89 @@
+{
+  "scope": "Recorded native simulation failure; PX4 boot clock and ROS monotonic receipt clock are not directly subtracted.",
+  "run_id": 49508146645,
+  "artifact_id": 16865035582,
+  "source_revision": "7893e271166978a99dd47bf49dc2ea578432507d",
+  "archive_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+  "ulog_sha256": "3e0230bcc2236333571f8556b71f8487df6c2c469b76242c78ff0fcaf5233d8b",
+  "telemetry_sha256": "d27dc6a775adc069f64dc99df3c09043ad62391dab09e8e4458f2e42dedf8ae0",
+  "ulog_battery": {
+    "count": 38,
+    "first_s": 4.108,
+    "last_s": 11.288,
+    "median_gap_s": 0.20000000000000018,
+    "max_gap_s": 0.21199999999999974
+  },
+  "ulog_battery_connected_count": 38,
+  "ulog_battery_negative_current_count": 38,
+  "ulog_battery_faults_nonzero": 0,
+  "ulog_local_position_count": 1639,
+  "ulog_min_ned_z_m": 0.014680519700050354,
+  "ulog_landed_false_count": 5,
+  "ros_raw_battery": {
+    "count": 4,
+    "first_s": 5.736322101000042,
+    "last_s": 10.106341464000025,
+    "median_gap_s": 2.070190420000017,
+    "max_gap_s": 2.2340533980000146
+  },
+  "ros_state": {
+    "count": 6375,
+    "first_s": 5.742582037000034,
+    "last_s": 298.26038803999995,
+    "median_gap_s": 0.02449256249985865,
+    "max_gap_s": 0.16916665700000522
+  },
+  "abort_receipt_s": 13.340351862000034,
+  "battery_age_at_abort_s": 3.2340103980000094,
+  "abort_reason": "SITL telemetry invalid or expired; probability unknown",
+  "audit": {
+    "scope": "native PX4 RTL and concurrent RGB-D SLAM smoke; not SLAM-guided flight or absolute accuracy",
+    "errors": [
+      "ordered outbound/direct return/native RTL/home disarm not recorded",
+      "insufficient airborne SLAM odometry receipt-time matches",
+      "no airborne nonempty SLAM cloud receipt-time match",
+      "upstream RGB-D perception gate failed",
+      "upstream concurrent mission failed",
+      "native desktop video gate failed"
+    ],
+    "ordered_home_disarm": false,
+    "airborne_state_samples": 0,
+    "airborne_odom_matches": 0,
+    "airborne_cloud_matches": 0,
+    "ulog_count": 1,
+    "perception": {
+      "passed": false,
+      "counts": {
+        "rgb": 223,
+        "depth": 286,
+        "info": 1165,
+        "odom": 59,
+        "cloud": 1
+      },
+      "dimensions": {
+        "info": [
+          640,
+          480
+        ],
+        "depth": [
+          640,
+          480
+        ],
+        "rgb": [
+          640,
+          480
+        ]
+      },
+      "odometry_displacement_m": 1.5155609857763485e-9,
+      "max_cloud_points": 41,
+      "evidence_scope": "PX4 camera perception smoke; not SLAM accuracy or guided flight"
+    },
+    "passed": false
+  },
+  "limitations": [
+    "Selected flat ULog messages only; not a general ULog decoder.",
+    "Clock domains differ; no one-to-one transport latency inference.",
+    "Message loss location and root cause require DDS/clock instrumentation; ULog counts alone do not prove transport loss.",
+    "No change to safety gates or control."
+  ]
+}
