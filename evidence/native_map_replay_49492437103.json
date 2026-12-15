@@ -1,0 +1,21 @@
+{
+  "scope": "Exact summary from completed native MCAP replay job log. Full path report in workflow artifact; not live control or independent physical clearance.",
+  "run_id": 49492437103,
+  "job_id": 152362134289,
+  "run_url": "https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103",
+  "source_run_id": 49490416145,
+  "source_artifact_id": 16854724868,
+  "source_archive_sha256": "ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659",
+  "artifact_id": 16856845084,
+  "artifact_digest": "sha256:ac5610df94dd490caa343efb62731446a360e1dacad457ae17007a9abdf4aa7a",
+  "artifact_expires_at": "2026-12-22T07:56:25Z",
+  "integration_revision": "039bd4b8b90490895908eaf185199af03adb6fa1",
+  "result": {
+    "scope": "Offline point-cell planning using recorded SLAM maps and Nav2 plan endpoints; not live planning or collision safety",
+    "counts": {
+      "endpoint_not_observed_free": 13,
+      "path_found": 45
+    },
+    "passed": true
+  }
+}
