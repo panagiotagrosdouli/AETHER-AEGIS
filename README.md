@@ -39,13 +39,13 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 | Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
 | Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
 | Controlled visual interruption | [Recovery experiment](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) — see live conclusion |
-| Central planner on recorded SLAM maps | [Replay diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md) — two import failures; corrected environment, verification pending |
+| Central planner on recorded SLAM maps | [Successful replay 49492437103](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103) — 45/58 paths found |
 
 > The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
 
 [<img src="assets/native-ground/mission_poster.png" alt="Original Gazebo and RViz2 desktop capture from run 49490416145" width="100%">](assets/native-ground/mission.mp4)
 
-**Actual recording:** [Watch / download original MP4](assets/native-ground/mission.mp4) · [Capture provenance and SHA-256](assets/native-ground/manifest.json). These are unchanged files from the verified native run; the archive job checked format and provenance, not visual content.
+**Actual recording:** [Watch / download original MP4 (89.5 s)](assets/native-ground/mission.mp4) · [Capture provenance and SHA-256](assets/native-ground/manifest.json). These unchanged files from the verified native run are now preserved in Git; media format and provenance were checked, not visual content.
 
 ### 02 / Aerial robot — native PX4 + concurrent RGB-D SLAM
 
@@ -101,6 +101,12 @@ Both experiments use idealized grid geometry and synthetic energy costs. Recover
 
 [2D evidence](evidence/offline_summary.json) · [3D evidence](evidence/voxel_summary.json) · [3D protocol](docs/VOXEL_EXPERIMENT.md)
 
+### Recorded-map integration — AETHER planner
+
+The central discrete planner successfully read the original native MCAP SLAM and Nav2 plan topics after the ROS environment fix. Across all **58** recorded plans, it found **45** paths through observed free cells and rejected **13** with endpoints not observed free. No future map or ground-truth position was supplied to the planner.
+
+This is offline point-cell search using existing plan endpoints, not live navigation, footprint-aware planning or continuous clearance validation. The 13 rejections are retained. [Replay result](evidence/native_map_replay_49492437103.json) · [Full path report artifact](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103/artifacts/16856845084) · [Diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md)
+
 ## Architecture
 
 The full architecture below is the research target. The current native ground mission uses the upstream VIO, SLAM Toolbox and Nav2 pipeline. Central planning on recorded map messages is an offline integration increment, not a live replacement.
@@ -126,7 +132,7 @@ flowchart TD
 | --- | --- |
 | State estimation and health | Native upstream baseline reproduced; calibration research continues |
 | SLAM and mapping | Native planar SLAM; experimental central 3D log-odds voxel belief |
-| Motion planning | Tested discrete planners; recorded-map replay experimental |
+| Motion planning | Tested discrete planners; recorded-map replay executed (45/58 paths found) |
 | Energy intelligence | Measured-data pilot; synthetic supervisor ablations |
 | Common uncertainty interface | Versioned metadata and replay; not full joint distribution |
 | Native simulation | Ground dynamic run passed; aerial and recovery outcomes tracked in Actions |
