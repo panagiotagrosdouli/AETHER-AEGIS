@@ -1,0 +1,70 @@
+{
+  "source": "https://github.com/YujiaoHu/AMOVFLY-Dataset/tree/67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "revision": "67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "scope": "Four actual prepared flight CSV files read via GitHub text API; raw files not retained or redistributed; derived aggregates computed in JavaScript, Python implementation tested on synthetic fixtures only.",
+  "license": "No explicit license file found at pinned revision; redistribution permission unverified.",
+  "rows": 11682,
+  "files": [
+    {
+      "speed_setting": 2,
+      "git_blob_sha1": "ce4bc1da322fc86121c8439733290de3efd21fd7",
+      "rows": 3316,
+      "duration_s": 666.3599998950958,
+      "energy_wh": 36.858030327876506,
+      "mean_power_w": 199.12496128405738,
+      "duplicate_timestamps": 0,
+      "path": "FAFS/FAFS/UavY_P0A10S2_1.csv"
+    },
+    {
+      "speed_setting": 4,
+      "git_blob_sha1": "edbe2ebbd3c070bff2658ddd145b41eeba4e6952",
+      "rows": 2975,
+      "duration_s": 594.7999999523163,
+      "energy_wh": 33.92132546727715,
+      "mean_power_w": 205.30728260253454,
+      "duplicate_timestamps": 0,
+      "path": "FAFS/FAFS/UavY_P0A10S4_1.csv"
+    },
+    {
+      "speed_setting": 6,
+      "git_blob_sha1": "3b778138b22e35aaac3ed82bf30e1d126f91a1b1",
+      "rows": 2784,
+      "duration_s": 556.6099998950958,
+      "energy_wh": 33.00444536947639,
+      "mean_power_w": 213.46365202297523,
+      "duplicate_timestamps": 0,
+      "path": "FAFS/FAFS/UavY_P0A10S6_1.csv"
+    },
+    {
+      "speed_setting": 8,
+      "git_blob_sha1": "00ee6fb6482dab94ac93b0697e8046151e5aa9ea",
+      "rows": 2607,
+      "duration_s": 521.2099997997284,
+      "energy_wh": 32.014594479998244,
+      "mean_power_w": 221.12495956002135,
+      "duplicate_timestamps": 0,
+      "path": "FAFS/FAFS/UavY_P0A10S8_1.csv"
+    }
+  ],
+  "baseline": {
+    "train_speed_settings": [
+      2,
+      4,
+      6
+    ],
+    "heldout_speed_setting": 8,
+    "pooled_mean_power_w": 205.53848080097745,
+    "predicted_wh": 29.757975426976092,
+    "actual_wh": 32.014594479998244,
+    "absolute_error_wh": 2.2566190530221526,
+    "relative_error_pct": -7.048719778199971
+  },
+  "limitations": [
+    "One UAV, four flights, one evaluation flight",
+    "Observed full-flight duration used retrospectively",
+    "No uncertainty interval or route feasibility assessment",
+    "No generalization or safety claim",
+    "No full dataset acquisition",
+    "Git blob IDs reported by source API, raw SHA-256 not computed"
+  ]
+}
