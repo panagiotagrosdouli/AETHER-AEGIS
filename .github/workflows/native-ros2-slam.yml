@@ -1,0 +1,78 @@
+name: Native ROS 2 SLAM desktop evidence
+on:
+  push:
+    branches: [research/native-ros2-slam]
+    paths:
+      - '.github/workflows/native-ros2-slam.yml'
+      - 'scripts/audit_native_ground.py'
+      - 'tests/test_native_ground.py'
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Native ground-robot experiment
+        type: choice
+        options: [dynamic, recovery]
+        default: dynamic
+permissions:
+  contents: read
+jobs:
+  ground-native:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      SCENARIO: ${{ inputs.scenario || 'dynamic' }}
+      AEGIS_REVISION: 98ecceb7e2e72efe610da8972817dbfbe854e49d
+    steps:
+      - name: Install official ROS 2 and native simulator packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates ros-jazzy-ros-gz ros-jazzy-cv-bridge ros-jazzy-navigation2 ros-jazzy-tf2-ros ros-jazzy-rviz2 ros-jazzy-slam-toolbox ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap python3-opencv python3-numpy python3-yaml python3-colcon-common-extensions libgl1-mesa-dri libegl1 libegl-mesa0 ffmpeg xvfb xauth openbox wmctrl libxcb-cursor0
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PanagiotaGr/aegis-vio
+          ref: 98ecceb7e2e72efe610da8972817dbfbe854e49d
+          path: upstream/aegis-vio
+          persist-credentials: false
+      - name: Record environment and verify pinned upstream
+        run: |
+          mkdir -p native-evidence
+          git -c safe.directory="$PWD/upstream/aegis-vio" -C upstream/aegis-vio rev-parse HEAD | tee native-evidence/upstream-revision.txt
+          test "$(cat native-evidence/upstream-revision.txt)" = "$AEGIS_REVISION"
+          printf '%s\n' "$GITHUB_SHA" > native-evidence/integration-revision.txt
+          printf '%s\n' "$GITHUB_RUN_ID" > native-evidence/run-id.txt
+          dpkg-query -W > native-evidence/packages.txt
+          python3 -m unittest discover -s tests -p test_native_ground.py -v
+      - name: Run actual Gazebo and RViz2 desktop mission with VIO and SLAM
+        working-directory: upstream/aegis-vio
+        timeout-minutes: 18
+        run: |
+          case "$SCENARIO" in dynamic|recovery) ;; *) exit 2 ;; esac
+          bash -n scripts/run_slam_desktop_mission.sh scripts/run_slam_navigation.sh scripts/run_dynamic_navigation.sh
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' bash scripts/run_slam_desktop_mission.sh "$SCENARIO"
+      - name: Independent evidence gate on native ROS bag and desktop recording
+        if: always()
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          case "$SCENARIO" in
+            dynamic) mission=results/dynamic/vio-vio-true-structureless-enriched ;;
+            recovery) mission=results/slam/vio-vio-true-structureless-enriched-dropout-12.0-3.0 ;;
+            *) exit 2 ;;
+          esac
+          python3 scripts/audit_native_ground.py "upstream/aegis-vio/$mission" "upstream/aegis-vio/results/desktop-$SCENARIO" "$SCENARIO" --output native-evidence/audit.json
+      - name: Preserve actual success or failure artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-ground-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-evidence/
+            upstream/aegis-vio/results/
+          if-no-files-found: warn
+          retention-days: 7
