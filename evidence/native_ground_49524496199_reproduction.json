@@ -1,0 +1,67 @@
+{
+  "scope": "Verified fresh native ROS 2 Jazzy / Gazebo ground mission, not physical operation or 3D SLAM",
+  "run_id": 49524496199,
+  "job_id": 152472416190,
+  "artifact_id": 16870998109,
+  "artifact_expires": "2026-12-22",
+  "archive_bytes": 19745299,
+  "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+  "mcap_bytes": 312154714,
+  "mcap_sha256": "e2e31d5ab22ef0a8d74092155c343ef599e114d672aec0e167e0c3f1963a5399",
+  "source_revisions": {
+    "integration": "b8986e236e740de869684520cd2810181b6e6125",
+    "upstream_aegis_vio": "98ecceb7e2e72efe610da8972817dbfbe854e49d",
+    "merge_commit": "4bf99dca0030c358f445e049b5b22c2574b9f518"
+  },
+  "audit_sha256": "b8541ad2c4cd7951684d87faaf8234a7601bf094de2a7aeb2b5dc13683526a28",
+  "sync_report_sha256": "b2bfb859112e94d23ae4d6a417eab1e617e2dde3cf34095efe912af58f20f380",
+  "local_replay": "Independent sensor gate re-executed on downloaded MCAP; JSON byte-identical to native artifact",
+  "mission": {
+    "passed": true,
+    "goal_error_m": 0.1342842149660381,
+    "min_sampled_dynamic_clearance_m": 0.11889483239086579,
+    "path_length_m": 5.097514616947506,
+    "accepted_visual_updates": 240,
+    "plan_count": 51,
+    "nav_odom_rmse_m": 0.25781619970258896,
+    "wheel_displacement_rmse_m": 0.197426603017309,
+    "map_samples": 72,
+    "map_width": 149,
+    "map_height": 164,
+    "free_cells": 11355,
+    "occupied_cells": 641,
+    "unknown_cells": 12440
+  },
+  "synchronization": {
+    "passed": true,
+    "messages": 60185,
+    "clock_samples": 31030,
+    "clock_span_s": 62.058,
+    "stereo_pairs": 621,
+    "imu_samples": 6207,
+    "unpaired_left": 0,
+    "unpaired_right": 0,
+    "intervals": 620,
+    "imu_per_interval": 10,
+    "max_nearest_imu_stamp_difference_ms": 0,
+    "lidar_samples": 615,
+    "max_nearest_lidar_stamp_difference_ms": 596
+  },
+  "video": {
+    "sha256": "3f533fe2966cfa5869c440e5af9b7f9cc28e17c83e77dc0afbdd112afe20798a",
+    "bytes": 5124902,
+    "codec": "h264",
+    "width": 1600,
+    "height": 900,
+    "duration_s": 91.8,
+    "visually_reviewed_frame_time_s": 30,
+    "frame_sha256": "81034d03232d24ee2478cd682fd4dc084f33086c3f9bea1e6bdca4fe2beb6696"
+  },
+  "limitations": [
+    "Native simulated sensor timings, not physical trigger synchronization or measured latency.",
+    "Wheel comparator is offline; Nav2 still controls the robot.",
+    "Sampled clearance is not continuous collision guarantee; no 3D map or UAV recovery claim.",
+    "One additional same-environment reproduction, not independent scenario generalization.",
+    "The whole video was not manually reviewed; one 30 s frame shows actual Gazebo and RViz2 views."
+  ]
+}
