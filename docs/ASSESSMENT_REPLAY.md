@@ -1,0 +1,5 @@
+# Version 1 assessment replay
+
+Offline validation of pose-health diagnostic scores, remaining energy in Wh, and model-conditional recovery probability with explicit event, destination, route hash and interval level. Metadata includes source revision, clock, frame, validity interval and provenance hash. JSONL replay rejects malformed, expired, wrong-clock/frame and duplicate records; it never commands a robot. A provenance hash or calibration label does not itself establish provenance or calibration. No actual upstream adapter or pose covariance transfer is implemented yet.
+
+Local validation: Python 3.13.5, 11 tests passed (7 baseline and 4 new assessment tests, matching code blob hashes). The 60 existing synthetic trials reproduced report SHA-256 c15315b3306216fb3fc026c8b272d5c9f5b79b3ae5785c352f1329a61ba8db53. The separate cloud queue tests were not rerun in this session. F01 remains incomplete pending upstream integration and independent evidence. Runtime has no dataset network access, ROS/PX4 or GPU.
