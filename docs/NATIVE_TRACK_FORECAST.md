@@ -20,3 +20,5 @@ python benchmarks/native_tracks/forecast_native_tracks.py original.zip shadow.zi
 ```
 
 The branch workflow repeats the computation and checks the full per-window report SHA-256 against the local report. This consumes prior native recordings; it is not a new native simulation.
+
+Cloud reproduction [49512185748](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49512185748) succeeded, including the exact report SHA-256 check. The complete window report is preserved in the workflow artifact.

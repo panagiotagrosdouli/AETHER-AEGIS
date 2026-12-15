@@ -53,7 +53,7 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 [**Native PX4 workflow**](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490779722) · [Aerial validation gates](docs/NATIVE_AERIAL_SIMULATION.md)
 
-**Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) also failed, with expired battery telemetry, no airborne state samples and only one 41-point cloud. [Second failure record](evidence/native_aerial_failure_49508146645.json). The central 3D planner does not yet command the aircraft.
+**Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) also failed, with expired battery telemetry, no airborne state samples and only one 41-point cloud. [Second failure record](evidence/native_aerial_failure_49508146645.json). The two original native ULogs show battery records ending 6.712 s and 6.684 s before the final position timestamps. [ULog diagnostic](docs/PX4_BATTERY_DIAGNOSTICS.md). The central 3D planner does not yet command the aircraft.
 
 ### 03 / Controlled visual interruption and live AETHER shadow planning
 

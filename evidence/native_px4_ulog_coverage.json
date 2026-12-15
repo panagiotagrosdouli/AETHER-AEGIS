@@ -1,0 +1,63 @@
+{
+  "scope": "ULog v1 selected-topic timestamp coverage, not full log validation or publisher/DDS root-cause proof. Native PX4 time is not ROS receipt time.",
+  "runs": [
+    {
+      "run_id": 49490779722,
+      "archive_sha256": "7a49299b658cd95657bbdc0793af19b127e2b62ef31ed343160f6a4a0648a571",
+      "ulog_path": "results/ros2-video/flight/native-px4/log/2026-12-15/07_57_41.ulg",
+      "ulog_sha256": "318ac44164d6fc51399e01ab078fd7b8a8751bfd1b83dbb58eedeae6db57b1bc",
+      "topics": {
+        "battery_status:0": {
+          "samples": 37,
+          "first_us": 3732000,
+          "last_us": 10692000,
+          "max_gap_us": 204000
+        },
+        "vehicle_local_position:0": {
+          "samples": 1607,
+          "first_us": 3736000,
+          "last_us": 17404000,
+          "max_gap_us": 24000
+        },
+        "vehicle_status:0": {
+          "samples": 36,
+          "first_us": 3348000,
+          "last_us": 16912000,
+          "max_gap_us": 512000
+        }
+      },
+      "logger_dropout_messages": 0,
+      "logger_dropout_ms": 0,
+      "position_after_last_battery_us": 6712000
+    },
+    {
+      "run_id": 49508146645,
+      "archive_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+      "ulog_path": "results/ros2-video/flight/native-px4/log/2026-12-15/09_41_38.ulg",
+      "ulog_sha256": "3e0230bcc2236333571f8556b71f8487df6c2c469b76242c78ff0fcaf5233d8b",
+      "topics": {
+        "battery_status:0": {
+          "samples": 38,
+          "first_us": 4108000,
+          "last_us": 11288000,
+          "max_gap_us": 212000
+        },
+        "vehicle_local_position:0": {
+          "samples": 1639,
+          "first_us": 4108000,
+          "last_us": 17972000,
+          "max_gap_us": 28000
+        },
+        "vehicle_status:0": {
+          "samples": 38,
+          "first_us": 3628000,
+          "last_us": 17480000,
+          "max_gap_us": 508000
+        }
+      },
+      "logger_dropout_messages": 0,
+      "logger_dropout_ms": 0,
+      "position_after_last_battery_us": 6684000
+    }
+  ]
+}
