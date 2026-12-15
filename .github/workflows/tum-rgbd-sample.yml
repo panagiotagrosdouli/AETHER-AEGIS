@@ -1,0 +1,40 @@
+name: TUM RGB-D physical sample acquisition and projection
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/tum_rgbd_sample/**'
+      - '.github/workflows/tum-rgbd-sample.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical-sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned dependencies
+        run: python -m pip install numpy==2.3.5 opencv-python-headless==4.13.0.92
+      - name: Test projection and integrity checks
+        run: python -m unittest discover -s benchmarks/tum_rgbd_sample -v
+      - name: Acquire the Open3D-distributed physical Kinect sample
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://github.com/isl-org/open3d_downloads/releases/download/20220201-data/SampleTUMRGBDImage.zip' -o "${RUNNER_TEMP}/tum.zip"
+          echo "91758d42b142dbad7b0d90e857ad47a8  ${RUNNER_TEMP}/tum.zip" | md5sum --check
+          sha256sum "${RUNNER_TEMP}/tum.zip"
+      - name: Backproject measured depth and save numerical evidence
+        run: |
+          mkdir -p results/tum
+          python benchmarks/tum_rgbd_sample/tum_sample.py "${RUNNER_TEMP}/tum.zip" --output results/tum | tee results/tum/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tum-rgbd-sample-${{ github.run_id }}
+          path: results/tum/report.json
+          if-no-files-found: warn
+          retention-days: 7
