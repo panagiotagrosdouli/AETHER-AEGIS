@@ -1,0 +1,5 @@
+# Experimental probabilistic voxel mapping
+
+The new BeliefMap accumulates discrete six-axis range observations with a log-odds inverse sensor model (prior .5, hit .7, free .3, log-odds clamped to ±4). Unobserved cells are explicitly unknown. Contradictory measurements reduce confidence rather than overwriting evidence. Dijkstra searches only observed cells with occupancy score at most .35 and adds a weighted occupancy penalty. This is a heuristic cost, not a calibrated collision probability. Inputs assume known discrete poses, a static world and simplified independent evidence updates. There is no real sensor calibration, SLAM, continuous clearance guarantee, or live control integration.
+
+Four focused unit tests were executed locally on the exact code blobs: unknown and hit handling, conflicting observations blocking a path, transactional validation and saturation, and invalid thresholds. Command: `PYTHONPATH=src python -m unittest discover -s tests -p test_belief_map.py -v`. This module has not yet been connected to the existing 18-trial simulator; no comparative experiment or real map performance is claimed.

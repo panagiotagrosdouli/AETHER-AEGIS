@@ -1,0 +1,44 @@
+{
+  "scope": "synthetic ideal discrete 3D grid",
+  "python": "3.13.5",
+  "tests_passed": 5,
+  "seeds": [
+    7,
+    11,
+    23
+  ],
+  "trials": 18,
+  "report_sha256": "5a09ce31dc877d61f035cc0c71b00b37108964a944ad35f2d526f350028841f4",
+  "outcomes": {
+    "nominal": {
+      "baseline": {
+        "mission_complete": 3
+      },
+      "guarded": {
+        "mission_complete": 3
+      }
+    },
+    "low_energy": {
+      "baseline": {
+        "energy_exhausted": 3
+      },
+      "guarded": {
+        "recovered": 3
+      }
+    },
+    "blocked": {
+      "baseline": {
+        "energy_exhausted": 3
+      },
+      "guarded": {
+        "recovered": 3
+      }
+    }
+  },
+  "limitations": [
+    "ideal cell poses",
+    "static map",
+    "synthetic energy costs and predeclared envelope",
+    "no probabilistic occupancy or native robotics simulation"
+  ]
+}
