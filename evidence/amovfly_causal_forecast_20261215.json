@@ -1,0 +1,96 @@
+{
+  "scope": "Exploratory fixed-horizon retrospective causal forecast on one previously examined held-out flight. No test-flight future values used as predictor inputs; evaluation targets use future measured energy. Not a confirmatory independent benchmark.",
+  "source": "https://github.com/YujiaoHu/AMOVFLY-Dataset/tree/67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "revision": "67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "training_speed_settings": [
+    2,
+    4,
+    6
+  ],
+  "test_speed_setting": 8,
+  "horizons_s": [
+    10,
+    30,
+    60
+  ],
+  "protocol": "Forecast starts at first sample >=10 s; within each horizon select non-overlapping future target intervals; trailing 10 s integration uses only past/current observations; fixed pooled training mean and current sample power baselines. All four raw SHA-256 and previous integrals reverified.",
+  "train_mean_w": 205.53848080097745,
+  "results": [
+    {
+      "horizon_s": 10,
+      "models": {
+        "train_constant": {
+          "n": 50,
+          "mae_wh": 0.056424844799335974,
+          "rmse_wh": 0.06626295253951915,
+          "bias_wh": -0.05562882840409244
+        },
+        "instantaneous": {
+          "n": 50,
+          "mae_wh": 0.07167429864705299,
+          "rmse_wh": 0.11739401577188462,
+          "bias_wh": -0.016741407262543754
+        },
+        "trailing_10s": {
+          "n": 50,
+          "mae_wh": 0.060159443761204294,
+          "rmse_wh": 0.09794331989773843,
+          "bias_wh": -0.012211569159950395
+        }
+      }
+    },
+    {
+      "horizon_s": 30,
+      "models": {
+        "train_constant": {
+          "n": 17,
+          "mae_wh": 0.16586685888646913,
+          "rmse_wh": 0.172227499337954,
+          "bias_wh": -0.16586685888646913
+        },
+        "instantaneous": {
+          "n": 17,
+          "mae_wh": 0.26768290476863893,
+          "rmse_wh": 0.5301863880034638,
+          "bias_wh": -0.12132875806868482
+        },
+        "trailing_10s": {
+          "n": 17,
+          "mae_wh": 0.19799554783828235,
+          "rmse_wh": 0.49470023495870197,
+          "bias_wh": -0.10418194253555434
+        }
+      }
+    },
+    {
+      "horizon_s": 60,
+      "models": {
+        "train_constant": {
+          "n": 8,
+          "mae_wh": 0.33421440095526184,
+          "rmse_wh": 0.3420151556657451,
+          "bias_wh": -0.33421440095526184
+        },
+        "instantaneous": {
+          "n": 8,
+          "mae_wh": 0.8806563728901766,
+          "rmse_wh": 1.56381999476457,
+          "bias_wh": -0.26463193439001603
+        },
+        "trailing_10s": {
+          "n": 8,
+          "mae_wh": 0.5979191973812592,
+          "rmse_wh": 1.383257915210614,
+          "bias_wh": -0.4630436315833587
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "One UAV, one held-out recording already used in earlier retrospective pilot.",
+    "Windows within a flight are dependent; no population inference or uncertainty calibration.",
+    "No recovery probability, battery SoC model, route model or real-time integration.",
+    "Prepared CSV simple numeric fields; raw data processed in memory only, not redistributed."
+  ],
+  "execution": "V8 JavaScript; SHA-256 known vector, constant-power forecast, linear integration, invalid timestamp fixtures passed."
+}
