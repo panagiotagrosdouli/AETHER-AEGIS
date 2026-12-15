@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic abstract grid; not flight validation",
+  "command": "PYTHONPATH=src python -m aether_aegis.experiment --seeds 7 11 23 --output results/offline",
+  "python": "3.13.5",
+  "seeds": [
+    7,
+    11,
+    23
+  ],
+  "rows": 60,
+  "status_by_policy": {
+    "baseline": {
+      "mission_complete": 6,
+      "energy_exhausted": 6,
+      "not_dispatched": 3
+    },
+    "pose_only": {
+      "mission_complete": 6,
+      "energy_exhausted": 6,
+      "not_dispatched": 3
+    },
+    "energy_only": {
+      "mission_complete": 6,
+      "recovered": 6,
+      "not_dispatched": 3
+    },
+    "joint": {
+      "mission_complete": 6,
+      "recovered": 6,
+      "not_dispatched": 3
+    }
+  },
+  "unit_tests": {
+    "command": "PYTHONPATH=src python -m unittest discover -s tests -v",
+    "passed": 7
+  },
+  "report_sha256": "c15315b3306216fb3fc026c8b272d5c9f5b79b3ae5785c352f1329a61ba8db53",
+  "source_sha256": {
+    "src/aether_aegis/__init__.py": "2e5aadf4cb0a5c41833aa82460a611963f41fc2e3bd1bbf29dcd719ca8899c78",
+    "src/aether_aegis/contracts.py": "cbcd3aca32867e19139f8d99668db1c1c642868898686eb7b8b718d033b35ee7",
+    "src/aether_aegis/experiment.py": "3e350656f22fb6fb52f0007666fc9729c5aa2641cda5a56a7c0c48b4d1364e47",
+    "src/aether_aegis/planning.py": "792c4bf2e76dec3272118bc486d38af4cb240216fc5531b28f24175987970722",
+    "src/aether_aegis/supervisor.py": "1748c31dd52ade36cf6149a490f4f211d8258fdb025f6d319cacb8a706bfd0de"
+  }
+}
