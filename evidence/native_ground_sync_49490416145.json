@@ -1,0 +1,112 @@
+{
+  "scope": "Native simulated ground sensor header timing; no real-world calibration or latency claim.",
+  "run_id": 49490416145,
+  "archive_sha256": "ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659",
+  "mcap_sha256": "0efb54aad324b5b6731bddaf20df9885c3c222b3e4c1e07efe96f5acf19ae9c7",
+  "messages": 60405,
+  "chunks": 324,
+  "crc_checked": 0,
+  "clock_count": 30796,
+  "clock_backwards_in_log_order": 0,
+  "clock_span_s": 61.594,
+  "streams": {
+    "/camera/left/image_raw": {
+      "count": 616,
+      "unique_stamps": 616,
+      "duplicates": 0,
+      "backwards_in_log_order": 0,
+      "frames": [
+        "aegis_robot/base_link/left"
+      ],
+      "first_stamp_ns": 4000000,
+      "last_stamp_ns": 61500000000,
+      "median_gap_ms": 100.0,
+      "max_gap_ms": 100.0
+    },
+    "/camera/right/image_raw": {
+      "count": 616,
+      "unique_stamps": 616,
+      "duplicates": 0,
+      "backwards_in_log_order": 0,
+      "frames": [
+        "aegis_robot/base_link/right"
+      ],
+      "first_stamp_ns": 4000000,
+      "last_stamp_ns": 61500000000,
+      "median_gap_ms": 100.0,
+      "max_gap_ms": 100.0
+    },
+    "/imu/data": {
+      "count": 6160,
+      "unique_stamps": 6160,
+      "duplicates": 0,
+      "backwards_in_log_order": 0,
+      "frames": [
+        "aegis_robot/base_link/imu"
+      ],
+      "first_stamp_ns": 2000000,
+      "last_stamp_ns": 61590000000,
+      "median_gap_ms": 10.0,
+      "max_gap_ms": 10.0
+    },
+    "/scan": {
+      "count": 613,
+      "unique_stamps": 613,
+      "duplicates": 0,
+      "backwards_in_log_order": 0,
+      "frames": [
+        "base_scan"
+      ],
+      "first_stamp_ns": 300000000,
+      "last_stamp_ns": 61500000000,
+      "median_gap_ms": 100.0,
+      "max_gap_ms": 100.0
+    },
+    "/wheel/odom": {
+      "count": 3079,
+      "unique_stamps": 3079,
+      "duplicates": 0,
+      "backwards_in_log_order": 0,
+      "frames": [
+        "aegis_robot/odom"
+      ],
+      "first_stamp_ns": 20000000,
+      "last_stamp_ns": 61580000000,
+      "median_gap_ms": 20.0,
+      "max_gap_ms": 20.0
+    }
+  },
+  "stereo_exact_pairs": 616,
+  "unpaired_left": 0,
+  "unpaired_right": 0,
+  "imu_between_stereo_pairs": {
+    "intervals": 615,
+    "min": 10,
+    "max": 10,
+    "empty": 0,
+    "histogram": {
+      "10": 615
+    }
+  },
+  "nearest_imu": {
+    "n": 616,
+    "median_ms": 0.0,
+    "max_ms": 2.0
+  },
+  "nearest_scan": {
+    "n": 616,
+    "median_ms": 0.0,
+    "max_ms": 296.0
+  },
+  "nearest_wheel": {
+    "n": 616,
+    "median_ms": 0.0,
+    "max_ms": 16.0
+  },
+  "limitations": [
+    "Exact ROS header timestamp association; not hardware trigger verification or image content validation.",
+    "Nearest sample association may use future measurements and is offline only.",
+    "Frame names recorded, no intrinsic/extrinsic calibration or TF validity claim.",
+    "MCAP parser restricted to uncompressed chunks and little-endian ROS CDR."
+  ]
+}
