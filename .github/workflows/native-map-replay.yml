@@ -1,7 +1,7 @@
 name: Replay actual native SLAM map with AETHER planner
 on:
   push:
-    branches: [research/native-map-replay]
+    branches: [research/native-map-replay, docs/research-showcase]
     paths:
       - '.github/workflows/native-map-replay.yml'
       - 'scripts/replay_slam_map.py'
@@ -36,7 +36,9 @@ jobs:
       - name: Read recorded map and plan messages
         run: |
           source /opt/ros/jazzy/setup.bash
-          PYTHONPATH=src python3 scripts/replay_slam_map.py recorded-run/upstream/aegis-vio/results/dynamic/vio-vio-true-structureless-enriched/bag --output replay-evidence/report.json
+          export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
+          /usr/bin/python3 -c 'import rosbag2_py, rclpy; print(rosbag2_py.__file__)'
+          /usr/bin/python3 scripts/replay_slam_map.py recorded-run/upstream/aegis-vio/results/dynamic/vio-vio-true-structureless-enriched/bag --output replay-evidence/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
