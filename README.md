@@ -43,6 +43,10 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 
 > The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
 
+[<img src="assets/native-ground/mission_poster.png" alt="Original Gazebo and RViz2 desktop capture from run 49490416145" width="100%">](assets/native-ground/mission.mp4)
+
+**Actual recording:** [Watch / download original MP4 (89.5 s)](assets/native-ground/mission.mp4) · [Capture provenance and SHA-256](assets/native-ground/manifest.json). These unchanged files from the verified native run are now preserved in Git; media format and provenance were checked, not visual content.
+
 ### 02 / Aerial robot — native PX4 + concurrent RGB-D SLAM
 
 The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal registered RGB-D camera, Gazebo and RTAB-Map. The required evidence includes an ordered outbound leg, a risk-triggered direct return, native AUTO_RTL, near-home disarm and SLAM messages received during airborne operation.
