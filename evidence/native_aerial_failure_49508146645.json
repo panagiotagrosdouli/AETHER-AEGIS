@@ -1,0 +1,43 @@
+{
+  "scope": "Second native aerial failure, original artifact SHA-256 verified locally. PX4 estimated positions, not independent reference.",
+  "run_id": 49508146645,
+  "artifact_id": 16865035582,
+  "artifact_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+  "passed": false,
+  "flight_exit": 2,
+  "perception_exit": 1,
+  "telemetry_counts": {
+    "state": 6375,
+    "wind": 627,
+    "px4_status": 261,
+    "decision": 16,
+    "px4_battery_raw": 4,
+    "px4_command_ack": 4,
+    "battery": 4,
+    "px4_command": 3
+  },
+  "max_estimated_height_m": 0.3280085027217865,
+  "max_estimated_home_distance_m": 0.07714108845632908,
+  "battery_receipt_s": [
+    5.7439785630000415,
+    5.805519742000001,
+    7.876620904999982,
+    10.106162371999972
+  ],
+  "abort_receipt_s": 13.340351862000034,
+  "battery_receipt_age_at_abort_s": 3.2341894900000625,
+  "abort_reason": "SITL telemetry invalid or expired; probability unknown",
+  "perception_counts": {
+    "rgb": 223,
+    "depth": 286,
+    "info": 1165,
+    "odom": 59,
+    "cloud": 1
+  },
+  "max_cloud_points": 41,
+  "airborne_state_samples": 0,
+  "airborne_cloud_matches": 0,
+  "ordered_home_disarm": false,
+  "ulog_count": 1,
+  "interpretation": "Reduced desktop resolution did not resolve telemetry starvation or establish airborne SLAM. Underlying battery publisher/DDS timing cause remains unverified. Keep safety gates unchanged."
+}

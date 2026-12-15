@@ -1,0 +1,50 @@
+{
+  "scope": "Native simulated reference-track forecasting; oracle positions, no deployable sensor detector; same scripted crossing in two runs.",
+  "source_runs": [
+    49490416145,
+    49508717128
+  ],
+  "rows": [
+    1431,
+    1239
+  ],
+  "track_sha256": [
+    "803e5d9e9413659ae28167722e291e635706b8015aef33f6c83f981f7e1a0eae",
+    "c31e5c822a5fe9a63b4dd830fe22b95f21005a55a3dad6703f6dd4927641a0fc"
+  ],
+  "history_s": 0.5,
+  "stride_s": 2,
+  "origins": 43,
+  "horizon_evaluations": 129,
+  "tests_passed": 4,
+  "full_report_sha256": "ea1909ca35c8bbae092abf4bef02c54e0941ff9aa2a6bc03bffa753295b22640",
+  "pooled": [
+    {
+      "horizon_s": 0.5,
+      "stationary_mean_m": 0.03314883531475283,
+      "cv_mean_m": 0.004751825959933137,
+      "stationary_rmse_m": 0.06274936671718893,
+      "cv_rmse_m": 0.02194018233852852,
+      "stationary_max_m": 0.11912155614338205,
+      "cv_max_m": 0.10605444473092596
+    },
+    {
+      "horizon_s": 1,
+      "stationary_mean_m": 0.0663005052386732,
+      "cv_mean_m": 0.009509775923913754,
+      "stationary_rmse_m": 0.12550446281954805,
+      "cv_rmse_m": 0.04388799311850838,
+      "stationary_max_m": 0.23792030787652657,
+      "cv_max_m": 0.2121681987204882
+    },
+    {
+      "horizon_s": 2,
+      "stationary_mean_m": 0.1321279631614339,
+      "cv_mean_m": 0.030037831204464304,
+      "stationary_rmse_m": 0.2445955968059878,
+      "cv_rmse_m": 0.1000969570120374,
+      "stationary_max_m": 0.4754270918840664,
+      "cv_max_m": 0.424381741473002
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Reproduce native reference-track forecasting
+on:
+  push:
+    branches: [research/native-forecast-spec]
+    paths: ['benchmarks/native_tracks/**', '.github/workflows/native-track-forecast.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forecast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run numerical tests
+        run: python -m unittest discover -s benchmarks/native_tracks -v
+      - name: Download original verified native recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16854724868/zip" > original.zip
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16863237166/zip" > shadow.zip
+      - name: Execute original reference-track benchmark
+        run: |
+          python benchmarks/native_tracks/forecast_native_tracks.py original.zip shadow.zip --output results/forecast.json
+          echo 'ea1909ca35c8bbae092abf4bef02c54e0941ff9aa2a6bc03bffa753295b22640  results/forecast.json' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-track-forecast-${{ github.run_id }}
+          path: results/forecast.json
+          if-no-files-found: warn
+          retention-days: 7

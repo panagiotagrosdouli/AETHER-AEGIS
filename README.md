@@ -22,7 +22,7 @@
 
 The project connects independently developed research modules through explicit, versioned interfaces. The long-term program encompasses aerial and ground robots, active perception, event-driven sensing, adaptive learning and collaborative mapping. It is an experimental research framework, not a certified autonomy product.
 
-**Research lead:** Panagiota Grosdouli · [Master specification](MASTER_SPECIFICATION.md) · [Research task graph](research/tasks.json)
+**Research lead:** Panagiota Grosdouli · [Complete 57-section master specification](docs/MASTER_RESEARCH_SPECIFICATION.md) · [Engineering summary](MASTER_SPECIFICATION.md) · [Research task graph](research/tasks.json)
 
 ## Native demonstrations
 
@@ -53,7 +53,7 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 [**Native PX4 workflow**](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490779722) · [Aerial validation gates](docs/NATIVE_AERIAL_SIMULATION.md)
 
-**Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) preserves the acceptance gates. The central 3D planner does not yet command the aircraft.
+**Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) also failed, with expired battery telemetry, no airborne state samples and only one 41-point cloud. [Second failure record](evidence/native_aerial_failure_49508146645.json). The two original native ULogs show battery records ending 6.712 s and 6.684 s before the final position timestamps. [ULog diagnostic](docs/PX4_BATTERY_DIAGNOSTICS.md). The central 3D planner does not yet command the aircraft.
 
 ### 03 / Controlled visual interruption and live AETHER shadow planning
 
@@ -129,6 +129,10 @@ The central discrete planner successfully read the original native MCAP SLAM and
 
 This is offline point-cell search using existing plan endpoints, not live navigation, footprint-aware planning or continuous clearance validation. The 13 rejections are retained. [Replay result](evidence/native_map_replay_49492437103.json) · [Full path report artifact](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103/artifacts/16856845084) · [Diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md)
 
+### Dynamic obstacle prediction — native reference tracks
+
+A causal constant-velocity baseline was evaluated offline on 2,670 simulated obstacle reference samples from the two native crossing recordings. 43 origins, three horizons, 129 evaluations. At 2 s, mean endpoint error was 0.03004 m versus 0.13213 m for a stationary baseline. This is an oracle-track pilot on repeated scripted motion, not actual sensor detection or independent real-world generalization. [Protocol](docs/NATIVE_TRACK_FORECAST.md) · [Aggregate results](evidence/native_track_forecast_summary.json).
+
 ## Architecture
 
 The full architecture below is the research target. The current native ground mission uses the upstream VIO, SLAM Toolbox and Nav2 pipeline. Central planning now runs both in recorded-map replay and as a live ROS 2 shadow node; Nav2 still executes the mission.
@@ -157,7 +161,7 @@ flowchart TD
 | Motion planning | Tested discrete planners; recorded footprint replay (43/58) and live shadow planning (32/44) |
 | Energy intelligence | Measured-data pilot; synthetic supervisor ablations |
 | Common uncertainty interface | Versioned metadata and replay; not full joint distribution |
-| Native simulation | Ground dynamic, dropout recovery and shadow missions passed; aerial retry tracked in Actions |
+| Native simulation | Ground dynamic, dropout recovery and shadow missions passed; two aerial attempts failed; diagnosis retained |
 | Event cameras / SNN / adaptive learning | Research extensions, not yet integrated |
 | Research control center | Standalone recorded-data dashboard, browser-tested |
 | Multi-robot autonomy | Planned research milestone |
