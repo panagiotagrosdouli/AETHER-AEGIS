@@ -1,0 +1,73 @@
+{
+  "scope": "Single-frame sparse 3D ray occupancy, camera optical frame; no pose estimation or multi-frame fusion.",
+  "mode": "native",
+  "resolution_m": 0.05,
+  "results": {
+    "49490779722-node-1-optical.ply": {
+      "cloud_sha256": "3b0e4f9588e85502fe8afc50ff59abe6cd7b6d078e881c43973a3d8a0d9df726",
+      "points": 19200,
+      "free_voxels": 168,
+      "occupied_voxels": 145,
+      "hit_free_conflicts": 125,
+      "bounding_box_unknown_voxels": 807,
+      "min_index": [
+        -7,
+        -5,
+        0
+      ],
+      "max_index": [
+        6,
+        2,
+        9
+      ],
+      "voxel_file": "49490779722-node-1-optical-voxels.npy",
+      "voxel_sha256": "fcefc72a5de4da217b74e01333bbde2ab8fa3876b980a93efb61b43838841672"
+    },
+    "49490779722-node-2-optical.ply": {
+      "cloud_sha256": "7b873dc1781b7212d63318c3e0def47f307e78ec9ba0b4be33b447f1af49348e",
+      "points": 19200,
+      "free_voxels": 168,
+      "occupied_voxels": 145,
+      "hit_free_conflicts": 125,
+      "bounding_box_unknown_voxels": 807,
+      "min_index": [
+        -7,
+        -5,
+        0
+      ],
+      "max_index": [
+        6,
+        2,
+        9
+      ],
+      "voxel_file": "49490779722-node-2-optical-voxels.npy",
+      "voxel_sha256": "fcefc72a5de4da217b74e01333bbde2ab8fa3876b980a93efb61b43838841672"
+    },
+    "49508146645-node-1-optical.ply": {
+      "cloud_sha256": "7b873dc1781b7212d63318c3e0def47f307e78ec9ba0b4be33b447f1af49348e",
+      "points": 19200,
+      "free_voxels": 168,
+      "occupied_voxels": 145,
+      "hit_free_conflicts": 125,
+      "bounding_box_unknown_voxels": 807,
+      "min_index": [
+        -7,
+        -5,
+        0
+      ],
+      "max_index": [
+        6,
+        2,
+        9
+      ],
+      "voxel_file": "49508146645-node-1-optical-voxels.npy",
+      "voxel_sha256": "fcefc72a5de4da217b74e01333bbde2ab8fa3876b980a93efb61b43838841672"
+    }
+  },
+  "limitations": [
+    "One hit/free update per voxel per frame, heuristic .7/.3 occupancy scores, not calibrated probabilities.",
+    "No observation behind endpoints; absent voxels are unknown. Unknown count refers only to the observed voxel bounding box.",
+    "Only archived downsampled point clouds; no invalid or max-range ray inference, no extrinsic transform, dynamic modeling or independent map reference.",
+    "Native inputs are simulated failed-flight snapshots; TUM input is a physical single-image sample with nominal intrinsics. No SLAM accuracy or navigation safety claim."
+  ]
+}
