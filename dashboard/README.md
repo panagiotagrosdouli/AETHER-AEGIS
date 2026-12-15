@@ -17,4 +17,4 @@ python dashboard/build.py /path/to/original.zip --output dashboard/index.html
 
 Local implementation verification: exact source blobs for build.py and template.html were executed on the original downloaded artifact. Chromium page-content checks passed for the five metrics, time slider, recorded telemetry display, LaserScan topic filter, playback and absence of JavaScript errors. Browser policy blocked direct file-URL navigation in that runtime, so the HTML document was loaded with the browser's page-content interface. No deployed web address or native control integration is claimed.
 
-The separate branch-scoped generation workflow verifies the archive digest and publishes the standalone HTML to its review branch; it must succeed before generated content is considered preserved in Git.
+The generation workflow [49510073920](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49510073920) succeeded and preserved the generated standalone HTML. Its reported SHA-256 is `1c49635a4f246c77d43ba105a68c0093f85c075a0513b7edab608fcfa0ff3632`. The temporary write-enabled generation and media archival workflows are omitted from the final merge tree.
