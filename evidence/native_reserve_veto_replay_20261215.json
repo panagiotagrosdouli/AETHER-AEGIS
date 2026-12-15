@@ -1,0 +1,24 @@
+{
+  "scope": "Offline replay of a continuation veto; not a counterfactual flight or verified recovery.",
+  "run_id": 49512604192,
+  "archive_sha256": "894befceb127c2525224880760f6195a73a0410348246c92a8184268f06a4ca8",
+  "telemetry_sha256": "b09fb6a8697e160da5bf4a9353f3f4aa67cc2a0a7335e73ae77b2b8066684732",
+  "decisions": 47,
+  "vetoed_recorded_continue_decisions": 9,
+  "first_veto": {
+    "time_s": 35.51608773999999,
+    "margin_wh": 2.3106774584825436,
+    "predicted_margin_wh": -0.23817578037542786
+  },
+  "terminal": {
+    "time_s": 40.515845528,
+    "action": "EMERGENCY_LAND",
+    "margin_wh": -0.054624650620682225
+  },
+  "lead_s": 4.999757788000011,
+  "limitations": [
+    "Previously examined run; receipt association approximates planner inputs.",
+    "Nominal zero-wind model, no calibrated risk or physical current.",
+    "No claim that veto would result in return or successful landing."
+  ]
+}
