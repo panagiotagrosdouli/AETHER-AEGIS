@@ -25,6 +25,8 @@ jobs:
           run-id: 49490416145
           github-token: ${{ github.token }}
           path: recorded-run
+      - name: Install media inspection tool
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Verify and preserve original recording
         run: |
           python3 - <<'PY'
