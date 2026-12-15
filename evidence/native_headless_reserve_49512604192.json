@@ -1,0 +1,31 @@
+{
+  "run_id": 49512604192,
+  "archive_sha256": "894befceb127c2525224880760f6195a73a0410348246c92a8184268f06a4ca8",
+  "telemetry_sha256": "b09fb6a8697e160da5bf4a9353f3f4aa67cc2a0a7335e73ae77b2b8066684732",
+  "armed_decisions": 79,
+  "first_emergency": {
+    "receipt_s": 40.515845528,
+    "action": "EMERGENCY_LAND",
+    "distance_m": 207.1874741947851,
+    "soc": 0.6342239379882812,
+    "nominal_margin_wh": -0.054624650620682225,
+    "state_age_s": 0.01794806099997004,
+    "battery_age_s": 0.14231702400002177,
+    "wind_age_s": 0.11438575900001524,
+    "recorded_probability": 0.0
+  },
+  "last_continue": {
+    "receipt_s": 40.015967648000014,
+    "action": "CONTINUE_MISSION",
+    "distance_m": 201.17216689515627,
+    "soc": 0.6508893966674805,
+    "nominal_margin_wh": 0.2837129214211709,
+    "state_age_s": 0.014073763000055806,
+    "battery_age_s": 0.6423274940000283,
+    "wind_age_s": 0.11444357400000627,
+    "recorded_probability": 0.998046875
+  },
+  "first_continue_below_nominal_reserve": null,
+  "continue_below_nominal_reserve_count": 0,
+  "scope": "Post-hoc receipt-time association, nominal zero-wind model margin only; not exact planner inputs, calibrated energy, probabilistic safety, or a proposed control action."
+}
