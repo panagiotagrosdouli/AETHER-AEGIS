@@ -1,7 +1,7 @@
 name: Native ROS 2 SLAM desktop evidence
 on:
   push:
-    branches: [research/native-ros2-slam, research/native-map-replay]
+    branches: [research/native-ros2-slam, research/native-map-replay, research/native-next]
     paths:
       - '.github/workflows/native-ros2-slam.yml'
       - 'scripts/audit_native_ground.py'
@@ -24,13 +24,14 @@ jobs:
       run:
         shell: bash
     env:
-      SCENARIO: ${{ inputs.scenario || (github.ref_name == 'research/native-map-replay' && 'recovery' || 'dynamic') }}
+      SCENARIO: ${{ inputs.scenario || ((github.ref_name == 'research/native-map-replay' || github.ref_name == 'research/native-next') && 'recovery' || 'dynamic') }}
       AEGIS_REVISION: 98ecceb7e2e72efe610da8972817dbfbe854e49d
     steps:
       - name: Install official ROS 2 and native simulator packages
+        timeout-minutes: 12
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates ros-jazzy-ros-gz ros-jazzy-cv-bridge ros-jazzy-navigation2 ros-jazzy-tf2-ros ros-jazzy-rviz2 ros-jazzy-slam-toolbox ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap python3-opencv python3-numpy python3-yaml python3-colcon-common-extensions libgl1-mesa-dri libegl1 libegl-mesa0 ffmpeg xvfb xauth openbox wmctrl libxcb-cursor0
+          apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update
+          apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends git ca-certificates ros-jazzy-ros-gz ros-jazzy-cv-bridge ros-jazzy-navigation2 ros-jazzy-tf2-ros ros-jazzy-rviz2 ros-jazzy-slam-toolbox ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap python3-opencv python3-numpy python3-yaml python3-colcon-common-extensions libgl1-mesa-dri libegl1 libegl-mesa0 ffmpeg xvfb xauth openbox wmctrl libxcb-cursor0
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

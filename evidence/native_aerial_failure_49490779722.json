@@ -1,0 +1,44 @@
+{
+  "scope": "Diagnostic summary from actual failed native aerial artifact, downloaded and SHA-256 verified locally. PX4 estimated positions, not independent truth.",
+  "run_id": 49490779722,
+  "artifact_id": 16856434579,
+  "artifact_sha256": "7a49299b658cd95657bbdc0793af19b127e2b62ef31ed343160f6a4a0648a571",
+  "passed": false,
+  "flight_exit": 2,
+  "perception_exit": 1,
+  "telemetry_counts": {
+    "state": 5847,
+    "wind": 622,
+    "px4_status": 240,
+    "decision": 17,
+    "battery": 4,
+    "px4_battery_raw": 4,
+    "px4_command_ack": 4,
+    "px4_command": 3
+  },
+  "max_estimated_height_m": 0.3359823673963547,
+  "max_estimated_home_distance_m": 0.05150747279969622,
+  "adapted_battery_receipt_s": [
+    6.453399679999961,
+    6.5012737009999455,
+    8.93041021099998,
+    11.251336286999958
+  ],
+  "abort_receipt_s": 14.50204543599989,
+  "abort_reason": "SITL telemetry invalid or expired; probability unknown",
+  "battery_receipt_age_at_abort_s": 3.250709148999931,
+  "perception_counts": {
+    "rgb": 240,
+    "depth": 267,
+    "info": 1063,
+    "odom": 71,
+    "cloud": 0
+  },
+  "max_cloud_points": 0,
+  "limitations": [
+    "Observed battery age exceeds pinned 3-second freshness condition; underlying publisher/DDS timing cause not established",
+    "RTAB-Map TF extrapolation warnings and zero clouds; no map accuracy evidence",
+    "No ordered outbound, RTL or near-home disarm sequence",
+    "Reduced desktop resolution is an experimental load hypothesis, not a confirmed fix"
+  ]
+}

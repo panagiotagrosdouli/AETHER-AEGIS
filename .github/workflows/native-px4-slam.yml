@@ -1,7 +1,7 @@
 name: Native PX4 Gazebo concurrent RGB-D SLAM
 on:
   push:
-    branches: [research/native-px4-slam]
+    branches: [research/native-px4-slam, research/native-next]
     paths:
       - '.github/workflows/native-px4-slam.yml'
       - 'scripts/audit_native_aerial.py'
@@ -79,11 +79,11 @@ jobs:
           done > results/native-aerial/dependency-revisions.txt
       - name: Run actual native return mission and concurrent RTAB-Map and RViz2
         env:
-          CAPTURE_WIDTH: '1920'
-          CAPTURE_HEIGHT: '1080'
+          CAPTURE_WIDTH: '1600'
+          CAPTURE_HEIGHT: '900'
           CAPTURE_FPS: '15'
         run: |
-          xvfb-run -a --server-args="-screen 0 1920x1080x24 +extension GLX" bash scripts/sitl/capture_ros_desktop.sh flight
+          xvfb-run -a --server-args="-screen 0 1600x900x24 +extension GLX" bash scripts/sitl/capture_ros_desktop.sh flight
       - name: Archive actual PX4 logs even on failure
         if: always() && env.PX4_DIR != ''
         run: python3 scripts/sitl/collect_px4_evidence.py --px4-dir "$PX4_DIR" --output results/ros2-video/flight/native-px4
