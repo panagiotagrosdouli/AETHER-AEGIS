@@ -1,0 +1,22 @@
+{
+  "run_id": 49508146646,
+  "job_id": 152415605285,
+  "run_url": "https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146646",
+  "integration_revision": "7893e271166978a99dd47bf49dc2ea578432507d",
+  "artifact_id": 16863801643,
+  "artifact_digest": "sha256:ff1032775ff9fed93b48a8f60e1af05c46153a7f15310628ed872e0429526db1",
+  "artifact_bytes": 25645,
+  "artifact_expires_at": "2026-12-22T09:32:44Z",
+  "result": {
+    "scope": "Matched offline point-cell versus conservative disk erosion on one recorded native SLAM mission; no live navigation or safety guarantee",
+    "radius_m": 0.25,
+    "point": {
+      "endpoint_not_observed_free": 13,
+      "path_found": 45
+    },
+    "footprint": {
+      "endpoint_not_observed_free": 15,
+      "path_found": 43
+    }
+  }
+}

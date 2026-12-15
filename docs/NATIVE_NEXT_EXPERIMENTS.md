@@ -15,3 +15,9 @@ The prior recovery job 49491689719 was cancelled during package installation; no
 ## Footprint-aware recorded-map experiment
 
 The pinned Nav2 configuration sets robot_radius to 0.25 m. Use it as a planar disk approximation. From each recorded SLAM map, preserve only observed free centers whose neighboring blocked cell squares and half-step cardinal-edge interpolation are excluded by a conservative erosion margin. Point-cell baseline (45/58 paths) must reproduce; compare all 58 matched requests without discarding rejected endpoints. Four unit tests of the erosion passed locally on byte-identical code. The comparison wrapper and ROS adapter modifications await cloud validation. Neither the discrete centerline nor the snapped endpoints establish continuous clearance or live collision avoidance. No physical commands are published.
+
+## Completed reruns — 15 December 2026
+
+The footprint comparison reproduced all 58 original point-cell requests (45 found, 13 rejected). Conservative disk erosion at 0.25 m found 43 paths and rejected 15 endpoints. Both sets use the same recorded inputs, no claim of live footprint-safe motion. Both four-test suites passed. [Footprint evidence](../evidence/native_footprint_49508146646.json).
+
+The native controlled visual interruption experiment passed its original mission, trajectory, dropout, desktop and central bag gates. Goal error 0.075994 m, absolute navigation odometry RMSE 0.112690 m, paired VIO 0.112690 m versus wheel 0.100474 m, 154 accepted visual updates during mission. The recorded dropout evaluator reports high diagnostic risk, zero commands during interruption and resumed motion. [Recovery evidence](../evidence/native_recovery_49508146618.json). The aerial retry outcome is separately tracked.

@@ -1,0 +1,260 @@
+{
+  "run_id": 49508146618,
+  "job_id": 152415606770,
+  "run_url": "https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618",
+  "integration_revision": "7893e271166978a99dd47bf49dc2ea578432507d",
+  "artifact_id": 16862138653,
+  "artifact_digest": "sha256:d9077be2ccc6a254135ffacfd78733b059dfc8fc7f3e9afdfe7b215017b36deb",
+  "artifact_bytes": 13178841,
+  "artifact_expires_at": "2026-12-22T09:32:42Z",
+  "audit": {
+    "scope": "native ground-robot evidence gate; not UAV integration or safety certification",
+    "scenario": "recovery",
+    "errors": [],
+    "topics": {
+      "/aegis/nav_guard_diagnostics": {
+        "type": "std_msgs/msg/Float64MultiArray",
+        "count": 1237
+      },
+      "/tf_static": {
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 1
+      },
+      "/cmd_vel": {
+        "type": "geometry_msgs/msg/Twist",
+        "count": 1237
+      },
+      "/aegis/frontend_diagnostics": {
+        "type": "std_msgs/msg/Float64MultiArray",
+        "count": 426
+      },
+      "/aegis/visual_health": {
+        "type": "std_msgs/msg/String",
+        "count": 842
+      },
+      "/aegis/visual_updates": {
+        "type": "std_msgs/msg/UInt64",
+        "count": 842
+      },
+      "/tf": {
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 2018
+      },
+      "/clock": {
+        "type": "rosgraph_msgs/msg/Clock",
+        "count": 22932
+      },
+      "/ground_truth/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 1348
+      },
+      "/aegis/risk": {
+        "type": "std_msgs/msg/Float64",
+        "count": 842
+      },
+      "/aegis/requested_cmd_vel": {
+        "type": "geometry_msgs/msg/Twist",
+        "count": 406
+      },
+      "/scan": {
+        "type": "sensor_msgs/msg/LaserScan",
+        "count": 458
+      },
+      "/nav/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 814
+      },
+      "/plan": {
+        "type": "nav_msgs/msg/Path",
+        "count": 40
+      },
+      "/map": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 61
+      },
+      "/aegis/visual_dropout": {
+        "type": "std_msgs/msg/Bool",
+        "count": 842
+      },
+      "/imu/data": {
+        "type": "sensor_msgs/msg/Imu",
+        "count": 4586
+      },
+      "/global_costmap/costmap": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 76
+      },
+      "/camera/right/image_raw": {
+        "type": "sensor_msgs/msg/Image",
+        "count": 459
+      },
+      "/local_costmap/costmap": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 192
+      },
+      "/camera/left/image_raw": {
+        "type": "sensor_msgs/msg/Image",
+        "count": 459
+      },
+      "/scan_slam": {
+        "type": "sensor_msgs/msg/LaserScan",
+        "count": 446
+      },
+      "/wheel/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 2293
+      },
+      "/aegis/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 832
+      }
+    },
+    "native": {
+      "clock_samples": 22932,
+      "clock_monotonic": true,
+      "clock_span_s": 45.862,
+      "map_samples": 61,
+      "nontrivial_map": true,
+      "health_samples": 842,
+      "max_visual_updates": 213
+    },
+    "mission": {
+      "dynamic_obstacle": null,
+      "obstacle_schedule": null,
+      "visual_recovery": null,
+      "retreat": null,
+      "evidence": "native_nav2_planner_controller_gazebo_lidar",
+      "controller": "regulated_pure_pursuit",
+      "guard_diagnostic_samples": 906,
+      "localization_source": "slam_toolbox_vio",
+      "generated_map": {
+        "width": 127,
+        "height": 125,
+        "resolution_m": 0.05000000074505806,
+        "origin_xy": [
+          -1.8438994868668277,
+          -2.3748106597370424
+        ],
+        "origin_yaw_rad": 0,
+        "free_cells": 11383,
+        "occupied_cells": 557,
+        "unknown_cells": 3935
+      },
+      "vio_risk_samples": 614,
+      "frontend_samples": 309,
+      "frontend_median_landmarks": 341,
+      "frontend_frames_at_least_8_landmarks": 309,
+      "accepted_visual_updates": 154,
+      "odometry_source": "vio",
+      "navigation_action": "NavigateToPose",
+      "plan_count": 40,
+      "physical_turn_preflight": null,
+      "map_seen": true,
+      "amcl_seen": false,
+      "require_vio": true,
+      "goal_xy": [
+        2.2,
+        0
+      ],
+      "action_status": 4,
+      "error": null,
+      "scan_messages": 341,
+      "front_obstacle_observed": true,
+      "ground_truth_samples": 1004,
+      "path_poses": 4,
+      "goal_error_m": 0.07599449084239054,
+      "sampled_box_clearance_m": 0.33980007053440875,
+      "planned_box_clearance_m": 0.12457533982718283,
+      "nonzero_commands": 723,
+      "passed": true
+    },
+    "trajectory": {
+      "unique_estimator_samples": 596,
+      "absolute_associations": 596,
+      "paired_associations": 596,
+      "max_gap_ns": 100000000,
+      "estimator_absolute": {
+        "rmse_m": 0.11269043577088081,
+        "median_m": 0.13172435212703265,
+        "max_m": 0.16903973918451523,
+        "final_m": 0.13305613058994278
+      },
+      "paired_displacement": {
+        "estimator": {
+          "rmse_m": 0.1126904358467675,
+          "median_m": 0.13172435226091533,
+          "max_m": 0.16903973927679228,
+          "final_m": 0.1330561307011141
+        },
+        "wheel_odometry": {
+          "rmse_m": 0.10047440579164836,
+          "median_m": 0.08939411805750219,
+          "max_m": 0.17078280301710702,
+          "final_m": 0.16988979959926723
+        },
+        "stationary": {
+          "rmse_m": 1.3465808669486787,
+          "median_m": 0.9457158012712226,
+          "max_m": 2.1561361306311473,
+          "final_m": 2.1561359617721654
+        },
+        "ground_truth_path_m": 3.1337535067535556
+      },
+      "nav_yaw_associations": 596,
+      "nav_yaw_rmse_deg": 2.1171217975119867,
+      "mission_observation_interval_ns": [
+        34000000,
+        34136000000
+      ],
+      "evidence": "native_mcap_planar_navigation_odometry",
+      "note": "No fitted alignment; nav/odom excludes SLAM map-to-odom correction. Wheel is an offline comparator only."
+    },
+    "desktop_status": {
+      "mission": "0",
+      "trajectory": "0",
+      "recovery": "0",
+      "gui": "0",
+      "video": "0"
+    },
+    "video": {
+      "poster_present": true,
+      "bytes": 3190177,
+      "valid_video_stream": true
+    },
+    "passed": true
+  },
+  "dropout": {
+    "passed": true,
+    "checks": {
+      "motion_before_dropout": true,
+      "high_risk_during_dropout": true,
+      "zero_commands_during_dropout": true,
+      "accepted_updates_paused": true,
+      "new_visual_update": true,
+      "risk_recovered": true,
+      "motion_resumed": true,
+      "physical_displacement_observed": true
+    },
+    "dropout_start_ns": 12266000000,
+    "dropout_end_ns": 15208000000,
+    "observed_duration_s": 2.942,
+    "post_dropout_displacement_m": 1.0575458632449721,
+    "stopped_command_samples": 56,
+    "high_risk_samples": 43,
+    "first_new_update_ns": 15430000000,
+    "first_resumed_command_ns": 15484000000,
+    "evidence": "native_mcap_atomic_visual_health_clock_associated_receipt_and_reference_pose",
+    "counts": {
+      "dropout": 842,
+      "risk": 842,
+      "updates": 842,
+      "commands": 1237,
+      "ground_truth": 1348
+    },
+    "legacy_topic_counts": {
+      "dropout": 842,
+      "risk": 842,
+      "updates": 842
+    }
+  }
+}
