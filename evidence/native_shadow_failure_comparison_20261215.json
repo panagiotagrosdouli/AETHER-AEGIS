@@ -1,0 +1,69 @@
+{
+  "scope": "Offline shadow classification on three previously examined failed SITL recordings; no flight commands or safety certification.",
+  "scenario_sha256": "175add78e8765bac89c176d838cc573503fe65a8779ac918163687ed66988d31",
+  "runs": {
+    "49490779722": {
+      "archive_sha256": "7a49299b658cd95657bbdc0793af19b127e2b62ef31ed343160f6a4a0648a571",
+      "telemetry_sha256": "a748420edd0e38b2a32f3fa10434289cc0042606c7ea613c6318baae811b2a38",
+      "decisions": 11,
+      "statuses": {
+        "NO_WARNING": 7,
+        "STALE_BATTERY": 1,
+        "WARMUP": 3
+      },
+      "terminal": {
+        "action": "ABORT_MISSION",
+        "receipt_s": 14.50204543599989,
+        "shadow_status": "STALE_BATTERY",
+        "margin_wh": null,
+        "predicted_margin_wh": null
+      },
+      "first_lookahead_warning_s": null,
+      "warning_lead_s": null
+    },
+    "49508146645": {
+      "archive_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+      "telemetry_sha256": "d27dc6a775adc069f64dc99df3c09043ad62391dab09e8e4458f2e42dedf8ae0",
+      "decisions": 10,
+      "statuses": {
+        "NO_WARNING": 7,
+        "STALE_BATTERY": 1,
+        "WARMUP": 2
+      },
+      "terminal": {
+        "action": "ABORT_MISSION",
+        "receipt_s": 13.340351862000034,
+        "shadow_status": "STALE_BATTERY",
+        "margin_wh": null,
+        "predicted_margin_wh": null
+      },
+      "first_lookahead_warning_s": null,
+      "warning_lead_s": null
+    },
+    "49512604192": {
+      "archive_sha256": "894befceb127c2525224880760f6195a73a0410348246c92a8184268f06a4ca8",
+      "telemetry_sha256": "b09fb6a8697e160da5bf4a9353f3f4aa67cc2a0a7335e73ae77b2b8066684732",
+      "decisions": 47,
+      "statuses": {
+        "LOOKAHEAD_WARNING": 9,
+        "NO_WARNING": 35,
+        "RESERVE_EXHAUSTED": 1,
+        "WARMUP": 2
+      },
+      "terminal": {
+        "action": "EMERGENCY_LAND",
+        "receipt_s": 40.515845528,
+        "shadow_status": "RESERVE_EXHAUSTED",
+        "margin_wh": -0.054624650620682225,
+        "predicted_margin_wh": null
+      },
+      "first_lookahead_warning_s": 35.51608773999999,
+      "warning_lead_s": 4.999757788000011
+    }
+  },
+  "limitations": [
+    "Receipt-time association, nominal zero-wind model, original freshness limits unchanged.",
+    "Two additional recordings test telemetry failure, not independent prediction of energy exhaustion.",
+    "No successful mission control, physical energy inference, or generalization claim."
+  ]
+}
