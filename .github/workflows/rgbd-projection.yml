@@ -1,0 +1,62 @@
+name: RGB-D camera-frame projection reproduction
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/rgbd_projection/**'
+      - 'evidence/native_rgbd_projection_20261215.json'
+      - '.github/workflows/rgbd-projection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rgbd-projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==2.3.5 opencv-python-headless==4.13.0.92
+      - name: Execute decoder and geometry tests
+        run: python -m unittest discover -s benchmarks/rgbd_projection -v
+      - name: Retrieve original failed-flight archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/rgbd"
+          curl --fail --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16856434579/zip" -o "${RUNNER_TEMP}/rgbd/first.zip"
+          curl --fail --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16865035582/zip" -o "${RUNNER_TEMP}/rgbd/second.zip"
+      - name: Reproduce actual depth projection and cloud hashes
+        run: |
+          mkdir -p results/rgbd
+          python benchmarks/rgbd_projection/project_depth.py "${RUNNER_TEMP}/rgbd/first.zip" "${RUNNER_TEMP}/rgbd/second.zip" --output results/rgbd/clouds > results/rgbd/report.json
+          python - <<'PY'
+          import json, math
+          a=json.load(open('results/rgbd/report.json'))
+          e=json.load(open('evidence/native_rgbd_projection_20261215.json'))
+          def check(a,e):
+              if isinstance(e,float):
+                  assert math.isclose(a,e,rel_tol=1e-10,abs_tol=1e-12), (a,e)
+              elif isinstance(e,dict):
+                  assert a.keys()==e.keys()
+                  for k in e: check(a[k],e[k])
+              elif isinstance(e,list):
+                  assert len(a)==len(e)
+                  for x,y in zip(a,e): check(x,y)
+              else:
+                  assert a==e, (a,e)
+          check(a,e)
+          print('Pinned native depth clouds reproduced')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-rgbd-camera-clouds-${{ github.run_id }}
+          path: results/rgbd/
+          if-no-files-found: warn
+          retention-days: 7
