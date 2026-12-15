@@ -10,7 +10,7 @@
 [![PX4](https://img.shields.io/badge/PX4-SITL%20experimental-63738c)](docs/NATIVE_AERIAL_SIMULATION.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)
 
-[Research vision](#research-vision) · [Native demonstrations](#native-demonstrations) · [Evidence](#scientific-evidence) · [Architecture](#architecture) · [Datasets](#datasets) · [Reproduce](#reproduce) · [Roadmap](#research-roadmap)
+[Research vision](#research-vision) · [Native demonstrations](#native-demonstrations) · [Control center](#research-control-center) · [Evidence](#scientific-evidence) · [Architecture](#architecture) · [Datasets](#datasets) · [Reproduce](#reproduce) · [Roadmap](#research-roadmap)
 
 </div>
 
@@ -38,10 +38,10 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 | Actual desktop MP4, MCAP bag, logs and reports | [Original artifact ZIP (19.5 MB)](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) |
 | Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
 | Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
-| Controlled visual interruption | [Initial recovery job](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) cancelled during setup; [retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) |
+| Controlled visual interruption | [Recovery run passed](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) — initial job cancelled during setup |
 | Central planner on recorded SLAM maps | [Successful replay 49492437103](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103) — 45/58 paths found |
 
-> The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
+> The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The original ZIP includes the complete MCAP and logs. The original MP4 and a visually reviewed frame are preserved below.
 
 [<img src="assets/native-ground/mission_active.png" alt="Original Gazebo and RViz2 desktop capture from run 49490416145" width="100%">](assets/native-ground/mission.mp4)
 
@@ -54,6 +54,28 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 [**Native PX4 workflow**](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490779722) · [Aerial validation gates](docs/NATIVE_AERIAL_SIMULATION.md)
 
 **Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) preserves the acceptance gates. The central 3D planner does not yet command the aircraft.
+
+### 03 / Controlled visual interruption and live AETHER shadow planning
+
+| Native experiment | Recorded result |
+| --- | --- |
+| [Visual dropout recovery](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) | 2.942 s observed interruption, 56 stopped command samples, resumed motion, 0.075994 m goal error |
+| [Live ROS 2 AETHER shadow planner](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508717128) | 32 paths found / 44 received plans; 12 endpoint rejections; native mission passed |
+| [Matched footprint replay](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146646) | 43 paths found / 58 at radius 0.25 m versus 45/58 point-cell baseline |
+
+All original acceptance gates passed for the two ground missions and matched replay. The shadow planner publishes diagnostic paths only; Nav2 still controls the robot. The footprint result is offline and not a continuous clearance guarantee. [Footprint evidence](evidence/native_footprint_49508146646.json) · [Recovery evidence](evidence/native_recovery_49508146618.json) · [Shadow evidence](evidence/native_shadow_49508717128.json).
+
+[<img src="assets/native-recovery/mission_active.png" alt="Actual native recovery mission" width="49%">](assets/native-recovery/mission.mp4) [<img src="assets/native-shadow/mission_active.png" alt="Actual native shadow-planning mission" width="49%">](assets/native-shadow/mission.mp4)
+
+[Recovery video](assets/native-recovery/mission.mp4) · [Recovery provenance](assets/native-recovery/manifest.json) · [Shadow-run video](assets/native-shadow/mission.mp4) · [Shadow provenance](assets/native-shadow/manifest.json). Actual Gazebo/RViz2 captures; the shadow path was not displayed in the upstream RViz configuration.
+
+## Research control center
+
+[**Interactive mission explorer (HTML source/download)**](dashboard/index.html) · [Reproduction and scope](dashboard/README.md)
+
+Use the GitHub file's download control and open the standalone HTML in a browser. GitHub's source preview is not an interactive web host.
+
+A functional standalone research dashboard displays the final recorded SLAM map, actual reference trajectories, estimator-health diagnostics, applied commands and ROS topic counts. It includes a time scrubber, playback and topic filtering. The generator verifies the original artifact checksum and map counts; the map and reference coordinate views remain separate. This is recorded-data analysis, not a live robot controller.
 
 ## Scientific evidence
 
@@ -109,7 +131,7 @@ This is offline point-cell search using existing plan endpoints, not live naviga
 
 ## Architecture
 
-The full architecture below is the research target. The current native ground mission uses the upstream VIO, SLAM Toolbox and Nav2 pipeline. Central planning on recorded map messages is an offline integration increment, not a live replacement.
+The full architecture below is the research target. The current native ground mission uses the upstream VIO, SLAM Toolbox and Nav2 pipeline. Central planning now runs both in recorded-map replay and as a live ROS 2 shadow node; Nav2 still executes the mission.
 
 ```mermaid
 flowchart TD
@@ -132,12 +154,13 @@ flowchart TD
 | --- | --- |
 | State estimation and health | Native upstream baseline reproduced; calibration research continues |
 | SLAM and mapping | Native planar SLAM; experimental central 3D log-odds voxel belief |
-| Motion planning | Tested discrete planners; recorded-map replay executed (45/58 paths found) |
+| Motion planning | Tested discrete planners; recorded footprint replay (43/58) and live shadow planning (32/44) |
 | Energy intelligence | Measured-data pilot; synthetic supervisor ablations |
 | Common uncertainty interface | Versioned metadata and replay; not full joint distribution |
-| Native simulation | Ground dynamic run passed; aerial and recovery outcomes tracked in Actions |
+| Native simulation | Ground dynamic, dropout recovery and shadow missions passed; aerial retry tracked in Actions |
 | Event cameras / SNN / adaptive learning | Research extensions, not yet integrated |
-| Multi-robot autonomy / control center | Planned research milestones |
+| Research control center | Standalone recorded-data dashboard, browser-tested |
+| Multi-robot autonomy | Planned research milestone |
 
 [Assessment contracts](docs/ASSESSMENT_REPLAY.md) · [Probabilistic voxel mapping](docs/PROBABILISTIC_VOXEL.md) · [Native architecture](docs/NATIVE_SIMULATION.md)
 
@@ -179,6 +202,7 @@ Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/A
 
 - [Ground robot workflow](.github/workflows/native-ros2-slam.yml): dynamic crossing or controlled visual dropout.
 - [PX4 aerial workflow](.github/workflows/native-px4-slam.yml): native return and concurrent SLAM.
+- [Live shadow workflow](.github/workflows/native-shadow.yml): non-actuating central path computation during a native mission.
 - [Recorded SLAM replay](.github/workflows/native-map-replay.yml): consumes the original MCAP artifact; [import failure diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md) retained.
 
 ## Repository map
@@ -192,6 +216,7 @@ Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/A
 | [datasets/](datasets/) | Candidate dataset inventory |
 | [research/](research/) | Dependency-ordered implementation tasks |
 | [docs/](docs/) | Scientific protocols, design and limitations |
+| [dashboard/](dashboard/) | Standalone recorded-data mission explorer and reproducible generator |
 | [AGENTS.md](AGENTS.md) | Cloud agent collaboration and evidence requirements |
 
 ## Research roadmap
@@ -204,6 +229,10 @@ Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/A
 6. Build a recorded-data research control center and reproducible publication artifacts.
 
 [Detailed roadmap](docs/ROADMAP.md) · [Full research specification](MASTER_SPECIFICATION.md)
+
+## Citation and contributions
+
+[Citation metadata](CITATION.cff) · [Contribution guidelines](CONTRIBUTING.md). Cite the exact source revision and experiment evidence rather than treating this repository as an independently peer-reviewed publication.
 
 ## Scientific integrity and research boundaries
 

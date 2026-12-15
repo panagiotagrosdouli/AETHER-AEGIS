@@ -1,0 +1,11 @@
+{
+  "scope": "Original native desktop video; unedited frame at playback offset 35 s. Preview selected from locally visually inspected original video. Shadow video shows upstream Nav2 path, not a rendered central shadow path.",
+  "run_id": 49508146618,
+  "artifact_id": 16862138653,
+  "archive_sha256": "d9077be2ccc6a254135ffacfd78733b059dfc8fc7f3e9afdfe7b215017b36deb",
+  "video_sha256": "54e1aa4fc067e5d805514f3013833d03030b36126d3a229ad038e1543030736f",
+  "video_bytes": 3190177,
+  "duration_s": 81.0,
+  "frame_offset_s": 35,
+  "frame_sha256": "092cc355ee00bfcae4f7b7901a1be9993de9c98f92bc56cfb26f8c6f41aa3a0a"
+}

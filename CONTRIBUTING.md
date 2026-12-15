@@ -1,0 +1,3 @@
+# Contributing to AETHER–AEGIS
+
+Use focused research branches and pull requests. Preserve source revisions, dataset terms, raw evidence and failed experiments. Include a reproducible command, test results, scientific scope and limitations with each implementation. Treat synthetic fixtures, measured recordings, native simulation and physical experiments as different evidence classes. No claim of calibrated uncertainty without disjoint fitting/evaluation or suitable validation. No private code, restricted data or credentials in the public repository. No physical actuator control or paid infrastructure without separate authorization. No default branch merge without explicit authorization. See AGENTS.md and MASTER_SPECIFICATION.md for research boundaries.
