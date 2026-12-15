@@ -1,0 +1,83 @@
+name: Native Gazebo ROS 2 AETHER shadow planning
+on:
+  push:
+    branches: [research/native-shadow]
+    paths: ['.github/workflows/native-shadow.yml', 'scripts/native_shadow.py', 'scripts/audit_shadow.py', 'tests/test_shadow_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ground-native:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      SCENARIO: dynamic
+      AEGIS_REVISION: 98ecceb7e2e72efe610da8972817dbfbe854e49d
+    steps:
+      - name: Install official ROS 2 and native simulator packages
+        run: |
+          apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update
+          apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y --no-install-recommends git ca-certificates ros-jazzy-ros-gz ros-jazzy-cv-bridge ros-jazzy-navigation2 ros-jazzy-tf2-ros ros-jazzy-rviz2 ros-jazzy-slam-toolbox ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap python3-opencv python3-numpy python3-yaml python3-colcon-common-extensions libgl1-mesa-dri libegl1 libegl-mesa0 ffmpeg xvfb xauth openbox wmctrl libxcb-cursor0
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PanagiotaGr/aegis-vio
+          ref: 98ecceb7e2e72efe610da8972817dbfbe854e49d
+          path: upstream/aegis-vio
+          persist-credentials: false
+      - name: Record environment and verify pinned upstream
+        run: |
+          mkdir -p native-evidence
+          git -c safe.directory="$PWD/upstream/aegis-vio" -C upstream/aegis-vio rev-parse HEAD | tee native-evidence/upstream-revision.txt
+          test "$(cat native-evidence/upstream-revision.txt)" = "$AEGIS_REVISION"
+          printf '%s\n' "$GITHUB_SHA" > native-evidence/integration-revision.txt
+          printf '%s\n' "$GITHUB_RUN_ID" > native-evidence/run-id.txt
+          dpkg-query -W > native-evidence/packages.txt
+          python3 -m unittest discover -s tests -p test_native_ground.py -v
+          python3 -m unittest discover -s tests -p test_shadow_audit.py -v
+      - name: Run actual Gazebo and RViz2 desktop mission with VIO and SLAM
+        working-directory: upstream/aegis-vio
+        timeout-minutes: 18
+        run: |
+          case "$SCENARIO" in dynamic|recovery) ;; *) exit 2 ;; esac
+          bash -n scripts/run_slam_desktop_mission.sh scripts/run_slam_navigation.sh scripts/run_dynamic_navigation.sh
+          ROOT="$GITHUB_WORKSPACE"
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=82
+          export PYTHONPATH="$ROOT/src:${PYTHONPATH:-}"
+          /usr/bin/python3 "$ROOT/scripts/native_shadow.py" --output "$ROOT/native-evidence/shadow.jsonl" >"$ROOT/native-evidence/shadow.log" 2>&1 &
+          shadow=$!
+          trap 'kill -INT "$shadow" 2>/dev/null || true; wait "$shadow" || true' EXIT
+          sleep 2
+          kill -0 "$shadow"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX +render -noreset' bash scripts/run_slam_desktop_mission.sh "$SCENARIO"
+          kill -0 "$shadow"
+      - name: Independent evidence gate on native ROS bag and desktop recording
+        if: always()
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          case "$SCENARIO" in
+            dynamic) mission=results/dynamic/vio-vio-true-structureless-enriched ;;
+            recovery) mission=results/slam/vio-vio-true-structureless-enriched-dropout-12.0-3.0 ;;
+            *) exit 2 ;;
+          esac
+          python3 scripts/audit_native_ground.py "upstream/aegis-vio/$mission" "upstream/aegis-vio/results/desktop-$SCENARIO" "$SCENARIO" --output native-evidence/audit.json
+      - name: Audit live shadow outputs
+        if: always()
+        run: python3 scripts/audit_shadow.py native-evidence/shadow.jsonl native-evidence/audit.json --output native-evidence/shadow_audit.json
+      - name: Preserve actual success or failure artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-shadow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-evidence/
+            upstream/aegis-vio/results/
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,253 @@
+{
+  "run_id": 49508717128,
+  "job_id": 152417534347,
+  "run_url": "https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508717128",
+  "integration_revision": "f4a262f8f834cb9c48a8580a8dfa51d0fdea951e",
+  "artifact_id": 16863237166,
+  "artifact_digest": "sha256:aebc631af1c9dd2b7c56b0927e7b5055e31187ad4179684f2e06dc0171abeac1",
+  "artifact_bytes": 16763321,
+  "artifact_expires_at": "2026-12-22T09:35:48Z",
+  "audit": {
+    "scope": "native ground-robot evidence gate; not UAV integration or safety certification",
+    "scenario": "dynamic",
+    "errors": [],
+    "topics": {
+      "/aegis/frontend_diagnostics": {
+        "type": "std_msgs/msg/Float64MultiArray",
+        "count": 544
+      },
+      "/aegis/visual_health": {
+        "type": "std_msgs/msg/String",
+        "count": 1091
+      },
+      "/aegis/nav_guard_diagnostics": {
+        "type": "std_msgs/msg/Float64MultiArray",
+        "count": 1282
+      },
+      "/cmd_vel": {
+        "type": "geometry_msgs/msg/Twist",
+        "count": 1282
+      },
+      "/camera/left/image_raw": {
+        "type": "sensor_msgs/msg/Image",
+        "count": 553
+      },
+      "/camera/right/image_raw": {
+        "type": "sensor_msgs/msg/Image",
+        "count": 553
+      },
+      "/ground_truth/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 1623
+      },
+      "/crossing_obstacle/ground_truth": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 1623
+      },
+      "/aegis/visual_updates": {
+        "type": "std_msgs/msg/UInt64",
+        "count": 1091
+      },
+      "/tf": {
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 2366
+      },
+      "/clock": {
+        "type": "rosgraph_msgs/msg/Clock",
+        "count": 27534
+      },
+      "/global_costmap/costmap": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 95
+      },
+      "/crossing_obstacle/cmd_vel": {
+        "type": "geometry_msgs/msg/Twist",
+        "count": 378
+      },
+      "/map": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 64
+      },
+      "/imu/data": {
+        "type": "sensor_msgs/msg/Imu",
+        "count": 5513
+      },
+      "/aegis/risk": {
+        "type": "std_msgs/msg/Float64",
+        "count": 1092
+      },
+      "/aegis/requested_cmd_vel": {
+        "type": "geometry_msgs/msg/Twist",
+        "count": 443
+      },
+      "/local_costmap/costmap": {
+        "type": "nav_msgs/msg/OccupancyGrid",
+        "count": 209
+      },
+      "/plan": {
+        "type": "nav_msgs/msg/Path",
+        "count": 44
+      },
+      "/scan": {
+        "type": "sensor_msgs/msg/LaserScan",
+        "count": 553
+      },
+      "/nav/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 1088
+      },
+      "/aegis/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 1090
+      },
+      "/wheel/odom": {
+        "type": "nav_msgs/msg/Odometry",
+        "count": 2758
+      },
+      "/scan_slam": {
+        "type": "sensor_msgs/msg/LaserScan",
+        "count": 547
+      },
+      "/tf_static": {
+        "type": "tf2_msgs/msg/TFMessage",
+        "count": 1
+      }
+    },
+    "native": {
+      "clock_samples": 27534,
+      "clock_monotonic": true,
+      "clock_span_s": 55.256,
+      "map_samples": 64,
+      "nontrivial_map": true,
+      "health_samples": 1091,
+      "max_visual_updates": 271
+    },
+    "mission": {
+      "dynamic_obstacle": {
+        "associated_samples": 1108,
+        "association_fraction": 1,
+        "min_center_distance_m": 0.644085132237856,
+        "min_sampled_clearance_m": 0.194085132237856,
+        "obstacle_displacement_m": 2.850110463095133,
+        "obstacle_y_span_m": 2.850110606422901,
+        "obstacle_x_span_m": 0.00005713483134717201,
+        "obstacle_crossed_y_zero": true
+      },
+      "obstacle_schedule": "park",
+      "visual_recovery": {
+        "loss_episodes": [],
+        "loss_observed": false,
+        "recovery_observed": false
+      },
+      "retreat": null,
+      "evidence": "native_nav2_planner_controller_gazebo_lidar",
+      "controller": "regulated_pure_pursuit",
+      "guard_diagnostic_samples": 1037,
+      "localization_source": "slam_toolbox_vio",
+      "generated_map": {
+        "width": 146,
+        "height": 132,
+        "resolution_m": 0.05000000074505806,
+        "origin_xy": [
+          -2.8043037175112526,
+          -2.3729877349030972
+        ],
+        "origin_yaw_rad": 0,
+        "free_cells": 11352,
+        "occupied_cells": 553,
+        "unknown_cells": 7367
+      },
+      "vio_risk_samples": 829,
+      "frontend_samples": 413,
+      "frontend_median_landmarks": 310,
+      "frontend_frames_at_least_8_landmarks": 412,
+      "accepted_visual_updates": 206,
+      "odometry_source": "vio",
+      "navigation_action": "NavigateToPose",
+      "plan_count": 44,
+      "physical_turn_preflight": null,
+      "map_seen": true,
+      "amcl_seen": false,
+      "require_vio": true,
+      "goal_xy": [
+        2.2,
+        0
+      ],
+      "action_status": 4,
+      "error": null,
+      "scan_messages": 421,
+      "front_obstacle_observed": true,
+      "ground_truth_samples": 1239,
+      "path_poses": 6,
+      "goal_error_m": 0.157525615805044,
+      "sampled_box_clearance_m": 0.18659767658110116,
+      "planned_box_clearance_m": 0.13406497843435683,
+      "nonzero_commands": 884,
+      "passed": true
+    },
+    "trajectory": {
+      "unique_estimator_samples": 830,
+      "absolute_associations": 830,
+      "paired_associations": 830,
+      "max_gap_ns": 100000000,
+      "estimator_absolute": {
+        "rmse_m": 0.2847907198745604,
+        "median_m": 0.2846567010536465,
+        "max_m": 0.4836586713335814,
+        "final_m": 0.2582409759628318
+      },
+      "paired_displacement": {
+        "estimator": {
+          "rmse_m": 0.2847907198884275,
+          "median_m": 0.28465670108342617,
+          "max_m": 0.4836586713440278,
+          "final_m": 0.2582409759991696
+        },
+        "wheel_odometry": {
+          "rmse_m": 0.1614038159345716,
+          "median_m": 0.14665098108598001,
+          "max_m": 0.29170776221583505,
+          "final_m": 0.2910126539799066
+        },
+        "stationary": {
+          "rmse_m": 1.415092281659524,
+          "median_m": 1.5194662926628895,
+          "max_m": 2.0810104610668105,
+          "final_m": 2.0810103911622786
+        },
+        "ground_truth_path_m": 3.6864997820602445
+      },
+      "nav_yaw_associations": 830,
+      "nav_yaw_rmse_deg": 8.591153807747501,
+      "mission_observation_interval_ns": [
+        34000000,
+        42126000000
+      ],
+      "evidence": "native_mcap_planar_navigation_odometry",
+      "note": "No fitted alignment; nav/odom excludes SLAM map-to-odom correction. Wheel is an offline comparator only."
+    },
+    "desktop_status": {
+      "mission": "0",
+      "trajectory": "0",
+      "recovery": "0",
+      "gui": "0",
+      "video": "0"
+    },
+    "video": {
+      "poster_present": true,
+      "bytes": 3995631,
+      "valid_video_stream": true
+    },
+    "passed": true
+  },
+  "shadow": {
+    "scope": "Live ROS 2 shadow path computation alongside native Nav2; no command control or footprint guarantee",
+    "counts": {
+      "endpoint_not_observed_free": 12,
+      "path_found": 32
+    },
+    "messages": 44,
+    "errors": [],
+    "passed": true
+  }
+}
