@@ -1,11 +1,15 @@
 name: Offline evidence validation
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'src/**'
       - 'scripts/**'
       - 'tests/**'
       - 'research/**'
+      - 'benchmarks/**'
+      - 'evidence/**'
       - '.github/workflows/offline-evidence-validation.yml'
   workflow_dispatch:
 permissions:
@@ -25,5 +29,16 @@ jobs:
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Run offline evidence parser fixture tests
         run: PYTHONPATH=src:scripts python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Run native-track numerical tests
+        run: python -m unittest discover -s benchmarks/native_tracks -v
+      - name: Run PX4 ULog coverage tests
+        run: python -m unittest discover -s benchmarks/px4_ulog -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check causal energy forecast CLI
+        run: |
+          node --check scripts/amovfly_causal_forecast.cjs
+          node scripts/amovfly_causal_forecast.cjs --self-test
       - name: Validate research dependency graph
         run: python scripts/research_queue.py
