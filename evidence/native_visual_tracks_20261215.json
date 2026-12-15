@@ -1,0 +1,101 @@
+{
+  "scope": "Offline left-camera corner and forward-backward optical flow audit of native simulated images.",
+  "runs": {
+    "49508146618": {
+      "archive_sha256": "d9077be2ccc6a254135ffacfd78733b059dfc8fc7f3e9afdfe7b215017b36deb",
+      "mcap_sha256": "7e7055831ac0285b602aceacafb761ea8efdb3898aef9d51bb82cbc0fb24d5f8",
+      "phase_intervals_ns": {
+        "whole_recording": [
+          4000000,
+          45800000001
+        ],
+        "before": [
+          9324000000,
+          12266000000
+        ],
+        "during": [
+          12266000000,
+          15208000000
+        ],
+        "after": [
+          15208000000,
+          18150000000
+        ]
+      },
+      "metrics": {
+        "whole_recording": {
+          "frames": 459,
+          "pairs": 458,
+          "identical_consecutive_gray": 176,
+          "median_corners": 233.0,
+          "min_corners": 185,
+          "tracked_points": 110270,
+          "attempted_points": 112836,
+          "pooled_fb_survival": 0.9772590308057713,
+          "median_tracks": 233.0
+        },
+        "before": {
+          "frames": 29,
+          "pairs": 28,
+          "identical_consecutive_gray": 0,
+          "median_corners": 217.0,
+          "min_corners": 201,
+          "tracked_points": 5865,
+          "attempted_points": 6048,
+          "pooled_fb_survival": 0.9697420634920635,
+          "median_tracks": 212.0
+        },
+        "during": {
+          "frames": 30,
+          "pairs": 29,
+          "identical_consecutive_gray": 25,
+          "median_corners": 211.0,
+          "min_corners": 203,
+          "tracked_points": 6109,
+          "attempted_points": 6122,
+          "pooled_fb_survival": 0.9978765109441359,
+          "median_tracks": 211.0
+        },
+        "after": {
+          "frames": 29,
+          "pairs": 28,
+          "identical_consecutive_gray": 1,
+          "median_corners": 216.0,
+          "min_corners": 185,
+          "tracked_points": 5886,
+          "attempted_points": 6082,
+          "pooled_fb_survival": 0.967773758632029,
+          "median_tracks": 211.0
+        }
+      }
+    },
+    "49524496199": {
+      "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+      "mcap_sha256": "e2e31d5ab22ef0a8d74092155c343ef599e114d672aec0e167e0c3f1963a5399",
+      "phase_intervals_ns": {
+        "whole_recording": [
+          4000000,
+          62000000001
+        ]
+      },
+      "metrics": {
+        "whole_recording": {
+          "frames": 621,
+          "pairs": 620,
+          "identical_consecutive_gray": 173,
+          "median_corners": 231.0,
+          "min_corners": 31,
+          "tracked_points": 131421,
+          "attempted_points": 135963,
+          "pooled_fb_survival": 0.9665938527393482,
+          "median_tracks": 231.0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Shi-Tomasi corners redetected every frame, fixed LK forward/backward error <=1 pixel; no stereo geometry or motion truth validation.",
+    "Dropout phases use recorded estimator dropout interval, not a camera blackout claim. Equal-duration neighboring windows are descriptive, not independent samples.",
+    "Tracks and images are simulated; no physical camera or VIO accuracy claim."
+  ]
+}
