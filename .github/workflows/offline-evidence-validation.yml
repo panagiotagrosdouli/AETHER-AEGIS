@@ -40,5 +40,9 @@ jobs:
         run: |
           node --check scripts/amovfly_causal_forecast.cjs
           node scripts/amovfly_causal_forecast.cjs --self-test
+      - name: Check CMU date-disjoint calibration CLI
+        run: |
+          node --check scripts/cmu_date_calibration.cjs
+          node scripts/cmu_date_calibration.cjs --self-test
       - name: Validate research dependency graph
         run: python scripts/research_queue.py

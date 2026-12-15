@@ -1,0 +1,120 @@
+{
+  "scope": "Secondary analysis of measured-flight derived summaries; no new raw acquisition, no causal online forecast, no RTH probability.",
+  "source": {
+    "repository": "PanagiotaGr/Risk-Aware-Return-to-Home-Policy-for-UAVs-under-Battery-Uncertainty-and-Wind-Disturbances",
+    "revision": "d6063ddd4f26a3e9738b484c03c2677e98b45fb9",
+    "paths": [
+      "evidence/real_flight/cmu_12683453/flight_metrics.csv",
+      "evidence/real_flight/cmu_12683453/battery_segments.csv"
+    ],
+    "git_blob_sha1": [
+      "695242d103f19b621e27962c1d818a801e9456cc",
+      "140e5ef576bbf2768e1e4f3994db62e14798591a"
+    ],
+    "doi": "10.1184/R1/12683453",
+    "raw_archive_sha256_reported_upstream": "5079d4719d108277fc6a9c6c1fa5f3bf5f2218767dcee154feb89bf4163de405"
+  },
+  "fixture_checks_passed": 6,
+  "fit_dates": [
+    "2019-04-07",
+    "2019-05-06",
+    "2019-06-05",
+    "2019-06-11",
+    "2019-06-19",
+    "2019-06-24",
+    "2019-06-25",
+    "2019-06-29"
+  ],
+  "calibration_dates": [
+    "2019-07-01",
+    "2019-07-03",
+    "2019-07-09",
+    "2019-07-10",
+    "2019-07-15"
+  ],
+  "evaluation_dates": [
+    "2019-07-24",
+    "2019-08-05",
+    "2019-09-19",
+    "2019-10-24"
+  ],
+  "counts": {
+    "fit": 80,
+    "calibration": 68,
+    "evaluation": 47,
+    "total": 195
+  },
+  "scale": 1.3611057814911371,
+  "calibration_day_maxima": [
+    {
+      "date": "2019-07-01",
+      "n": 7,
+      "max_abs_error_wh": 1.4930979802667395
+    },
+    {
+      "date": "2019-07-03",
+      "n": 16,
+      "max_abs_error_wh": 1.7864378928172684
+    },
+    {
+      "date": "2019-07-09",
+      "n": 12,
+      "max_abs_error_wh": 1.736416671456059
+    },
+    {
+      "date": "2019-07-10",
+      "n": 13,
+      "max_abs_error_wh": 1.978857921898694
+    },
+    {
+      "date": "2019-07-15",
+      "n": 20,
+      "max_abs_error_wh": 1.7021389499204105
+    }
+  ],
+  "nominal_day_level_coverage": 0.8,
+  "half_width_wh": 1.978857921898694,
+  "interval_width_wh": 3.957715843797388,
+  "test_segment_coverage": 0.9787234042553191,
+  "test_day_coverage": 0.75,
+  "test_days": [
+    {
+      "date": "2019-07-24",
+      "n": 16,
+      "covered": 16,
+      "max_abs_error_wh": 1.9436262751543936,
+      "all_covered": true
+    },
+    {
+      "date": "2019-08-05",
+      "n": 21,
+      "covered": 21,
+      "max_abs_error_wh": 0.9525892126440247,
+      "all_covered": true
+    },
+    {
+      "date": "2019-09-19",
+      "n": 6,
+      "covered": 5,
+      "max_abs_error_wh": 2.320091267013183,
+      "all_covered": false
+    },
+    {
+      "date": "2019-10-24",
+      "n": 4,
+      "covered": 4,
+      "max_abs_error_wh": 1.0401821858766436,
+      "all_covered": true
+    }
+  ],
+  "test_mae_wh": {
+    "unscaled": 5.055649346639528,
+    "fit_only_scaled": 0.5821115983761365
+  },
+  "limitations": [
+    "Preserved original test dates; fit/calibration partition chosen chronologically from original training dates. Original test data were previously examined upstream.",
+    "Day-max split conformal rank uses five calibration days; nominal coverage requires exchangeable future days, not established under temporal drift.",
+    "Only four evaluation days; descriptive coverage, no robust population inference.",
+    "Uses flight segment summary with contemporaneous airspeed and observed duration; not prospective mission energy or battery safety calibration. Raw archive not independently reprocessed."
+  ]
+}
