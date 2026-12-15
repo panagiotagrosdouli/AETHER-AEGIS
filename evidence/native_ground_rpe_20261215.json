@@ -1,0 +1,271 @@
+{
+  "scope": "Planar relative pose error of recorded navigation odometry versus wheel odometry and simulation reference; not new VIO execution.",
+  "runs": {
+    "49490416145": {
+      "archive_sha256": "ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659",
+      "mcap_sha256": "0efb54aad324b5b6731bddaf20df9885c3c222b3e4c1e07efe96f5acf19ae9c7",
+      "interval_ns": [
+        408000000,
+        49028000000
+      ],
+      "streams": {
+        "/nav/odom": {
+          "records": 1211,
+          "unique_stamps": 1211,
+          "frames": [
+            "odom",
+            "base_link"
+          ]
+        },
+        "/wheel/odom": {
+          "records": 3079,
+          "unique_stamps": 3079,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_link"
+          ]
+        },
+        "/ground_truth/odom": {
+          "records": 1811,
+          "unique_stamps": 1811,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_footprint"
+          ]
+        }
+      },
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 48,
+          "matched": 48,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.02416003796038087,
+              "yaw_rmse_deg": 0.5820970297336281,
+              "translation_max_m": 0.04446588721350336
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.000820812136107682,
+              "yaw_rmse_deg": 1.0546498817452918,
+              "translation_max_m": 0.0017148735123620697
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 24,
+          "matched": 24,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.04525198367056255,
+              "yaw_rmse_deg": 1.0944739633696565,
+              "translation_max_m": 0.06988130511201111
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.002732475250783476,
+              "yaw_rmse_deg": 2.03062884611034,
+              "translation_max_m": 0.005146782221893521
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 9,
+          "matched": 9,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.09835457766789248,
+              "yaw_rmse_deg": 2.6031747728860304,
+              "translation_max_m": 0.13233620273259034
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.01999560802648833,
+              "yaw_rmse_deg": 2.6507066979017697,
+              "translation_max_m": 0.038045078022043884
+            }
+          }
+        }
+      ]
+    },
+    "49508146618": {
+      "archive_sha256": "d9077be2ccc6a254135ffacfd78733b059dfc8fc7f3e9afdfe7b215017b36deb",
+      "mcap_sha256": "7e7055831ac0285b602aceacafb761ea8efdb3898aef9d51bb82cbc0fb24d5f8",
+      "interval_ns": [
+        34000000,
+        34136000000
+      ],
+      "streams": {
+        "/nav/odom": {
+          "records": 814,
+          "unique_stamps": 814,
+          "frames": [
+            "odom",
+            "base_link"
+          ]
+        },
+        "/wheel/odom": {
+          "records": 2293,
+          "unique_stamps": 2293,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_link"
+          ]
+        },
+        "/ground_truth/odom": {
+          "records": 1348,
+          "unique_stamps": 1348,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_footprint"
+          ]
+        }
+      },
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 34,
+          "matched": 30,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.02352057136154813,
+              "yaw_rmse_deg": 0.3927634835627034,
+              "translation_max_m": 0.05398015493499363
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.0008466480196685532,
+              "yaw_rmse_deg": 1.1402263954588987,
+              "translation_max_m": 0.0019241638774430006
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 17,
+          "matched": 14,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.04039248740598421,
+              "yaw_rmse_deg": 0.6858716196241872,
+              "translation_max_m": 0.07922746128761987
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.002870288475043008,
+              "yaw_rmse_deg": 2.1826091495090583,
+              "translation_max_m": 0.005772005224210766
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 6,
+          "matched": 5,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.08149739407970721,
+              "yaw_rmse_deg": 1.2370094776941518,
+              "translation_max_m": 0.14086527098661306
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.023701208748704954,
+              "yaw_rmse_deg": 3.541087597059984,
+              "translation_max_m": 0.03453416736980845
+            }
+          }
+        }
+      ]
+    },
+    "49508717128": {
+      "archive_sha256": "aebc631af1c9dd2b7c56b0927e7b5055e31187ad4179684f2e06dc0171abeac1",
+      "mcap_sha256": "3020f3f9575d16b46b2fd256303bcb0bb4c2b5d4b53f2f541a574b24435b06a8",
+      "interval_ns": [
+        34000000,
+        42126000000
+      ],
+      "streams": {
+        "/nav/odom": {
+          "records": 1088,
+          "unique_stamps": 1088,
+          "frames": [
+            "odom",
+            "base_link"
+          ]
+        },
+        "/wheel/odom": {
+          "records": 2758,
+          "unique_stamps": 2758,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_link"
+          ]
+        },
+        "/ground_truth/odom": {
+          "records": 1623,
+          "unique_stamps": 1623,
+          "frames": [
+            "aegis_robot/odom",
+            "aegis_robot/base_footprint"
+          ]
+        }
+      },
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 42,
+          "matched": 41,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.03762200685403399,
+              "yaw_rmse_deg": 0.9936402472507112,
+              "translation_max_m": 0.09834147315298801
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.000950340989804344,
+              "yaw_rmse_deg": 1.3950909894143702,
+              "translation_max_m": 0.0025549003352699205
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 21,
+          "matched": 20,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.060202964698064486,
+              "yaw_rmse_deg": 1.5496143811584824,
+              "translation_max_m": 0.13743151444619062
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.003600898212907876,
+              "yaw_rmse_deg": 2.6140212747663,
+              "translation_max_m": 0.008917876184983414
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 8,
+          "matched": 7,
+          "models": {
+            "/nav/odom": {
+              "translation_rmse_m": 0.153450649150171,
+              "yaw_rmse_deg": 4.0189899352734475,
+              "translation_max_m": 0.21762164414839638
+            },
+            "/wheel/odom": {
+              "translation_rmse_m": 0.023628649474525816,
+              "yaw_rmse_deg": 5.413875468983897,
+              "translation_max_m": 0.04568380326685247
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "No fitted global alignment; relative motion expressed in each initial body frame. Assumes planar body axes/origins are comparable; base_link versus base_footprint extrinsics not independently verified.",
+    "Linear XY and shortest-arc yaw interpolation, max bracket 100 ms; offline future endpoints only. No covariance or NEES claim.",
+    "Same scripted ground environment, one visual-dropout run; windows within runs dependent, no population inference."
+  ]
+}
