@@ -1,0 +1,53 @@
+name: Physical TUM RGB-D sequence odometry
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/tum_rgbd_vo/**'
+      - '.github/workflows/tum-rgbd-vo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tum-sequence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 opencv-python-headless==4.13.0.92
+      - name: Run numerical fixtures
+        run: python -m unittest discover -s benchmarks/tum_rgbd_vo -v
+      - name: Acquire original TUM fr1_xyz archive
+        run: |
+          curl --fail --location --retry 2 --max-time 480 --max-filesize 700000000 'https://webshare.cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz' -o "${RUNNER_TEMP}/fr1_xyz.tgz"
+          sha256sum "${RUNNER_TEMP}/fr1_xyz.tgz"
+      - name: Run fixed RGB-D odometry pilot
+        run: |
+          mkdir -p results/tum-vo
+          python benchmarks/tum_rgbd_vo/tum_vo.py "${RUNNER_TEMP}/fr1_xyz.tgz" --work "${RUNNER_TEMP}/fr1_xyz" | tee results/tum-vo/report.json
+      - name: Verify sequence completeness and reference coverage
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('results/tum-vo/report.json'))
+          assert r['completed'], r['first_failure']
+          assert r['tracked_frames']==r['selected_frames']>=100
+          assert r['metrics']['matched']>=.90*r['selected_frames'], r['metrics']
+          assert r['metrics']['ate_rmse_m'] is not None
+          assert r['metrics']['rpe_pairs']>0
+          print('Complete selected sequence and reference coverage verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tum-rgbd-vo-${{ github.run_id }}
+          path: results/tum-vo/report.json
+          if-no-files-found: warn
+          retention-days: 7
