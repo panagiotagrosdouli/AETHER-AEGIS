@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the exact repository revision and relevant experimental evidence."
+title: "AETHER–AEGIS: Unified uncertainty-aware autonomous robotics research"
+type: software
+authors:
+  - family-names: Grosdouli
+    given-names: Panagiota
+repository-code: "https://github.com/panagiotagrosdouli/AETHER-AEGIS"

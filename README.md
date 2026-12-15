@@ -55,6 +55,12 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 **Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) preserves the acceptance gates. The central 3D planner does not yet command the aircraft.
 
+## Research control center
+
+[**Recorded mission explorer — dashboard instructions**](dashboard/README.md)
+
+A functional standalone research dashboard displays the final recorded SLAM map, actual reference trajectories, estimator-health diagnostics, applied commands and ROS topic counts. It includes a time scrubber, playback and topic filtering. The generator verifies the original artifact checksum and map counts; the map and reference coordinate views remain separate. This is recorded-data analysis, not a live robot controller.
+
 ## Scientific evidence
 
 Results below deliberately separate native simulation, measured offline data and abstract simulation.
@@ -204,6 +210,10 @@ Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/A
 6. Build a recorded-data research control center and reproducible publication artifacts.
 
 [Detailed roadmap](docs/ROADMAP.md) · [Full research specification](MASTER_SPECIFICATION.md)
+
+## Citation and contributions
+
+[Citation metadata](CITATION.cff) · [Contribution guidelines](CONTRIBUTING.md). Cite the exact source revision and experiment evidence rather than treating this repository as an independently peer-reviewed publication.
 
 ## Scientific integrity and research boundaries
 

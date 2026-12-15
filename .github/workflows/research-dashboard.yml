@@ -1,0 +1,45 @@
+name: Build verified recorded-data research dashboard
+on:
+  push:
+    branches: [docs/research-dashboard]
+    paths: ['.github/workflows/research-dashboard.yml', 'dashboard/build.py', 'dashboard/template.html']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: docs/research-dashboard
+      - name: Download exact original artifact archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/16854724868/zip" > original.zip
+          echo 'ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659  original.zip' | sha256sum -c
+      - name: Build from actual recorded map and time series
+        run: |
+          python3 -m venv .dashboard-venv
+          .dashboard-venv/bin/python -m pip install numpy==2.2.6
+          .dashboard-venv/bin/python dashboard/build.py original.zip --output dashboard/index.html
+          sha256sum dashboard/index.html
+          test -s dashboard/index.html
+      - name: Preserve generated HTML on review branch only
+        run: |
+          test "$(git branch --show-current)" = docs/research-dashboard
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/index.html
+          git commit -m "docs: preserve generated verified native mission dashboard"
+          git push origin HEAD:refs/heads/docs/research-dashboard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-dashboard-${{ github.run_id }}
+          path: dashboard/index.html
+          retention-days: 7
