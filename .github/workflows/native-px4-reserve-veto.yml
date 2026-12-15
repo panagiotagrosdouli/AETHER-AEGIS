@@ -2,7 +2,11 @@ name: Native PX4 experimental reserve veto
 on:
   push:
     branches: [research/R01-sitl-reserve-veto-20261215]
-    paths: ['.github/workflows/native-px4-reserve-veto.yml']
+    paths:
+      - '.github/workflows/native-px4-reserve-veto.yml'
+      - 'scripts/prepare_sitl_reserve_veto.py'
+      - 'scripts/reserve_continuation.py'
+      - 'scripts/test_reserve_continuation.py'
   workflow_dispatch:
 permissions:
   contents: read
