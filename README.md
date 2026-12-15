@@ -38,7 +38,7 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 | Actual desktop MP4, MCAP bag, logs and reports | [Original artifact ZIP (19.5 MB)](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) |
 | Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
 | Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
-| Controlled visual interruption | [Initial recovery job](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) cancelled during setup; [retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) |
+| Controlled visual interruption | [Recovery run passed](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) — initial job cancelled during setup |
 | Central planner on recorded SLAM maps | [Successful replay 49492437103](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103) — 45/58 paths found |
 
 > The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
@@ -55,9 +55,19 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 **Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) preserves the acceptance gates. The central 3D planner does not yet command the aircraft.
 
+### 03 / Controlled visual interruption and live AETHER shadow planning
+
+| Native experiment | Recorded result |
+| --- | --- |
+| [Visual dropout recovery](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) | 2.942 s observed interruption, 56 stopped command samples, resumed motion, 0.075994 m goal error |
+| [Live ROS 2 AETHER shadow planner](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508717128) | 32 paths found / 44 received plans; 12 endpoint rejections; native mission passed |
+| [Matched footprint replay](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146646) | 43 paths found / 58 at radius 0.25 m versus 45/58 point-cell baseline |
+
+All original acceptance gates passed for the two ground missions and matched replay. The shadow planner publishes diagnostic paths only; Nav2 still controls the robot. The footprint result is offline and not a continuous clearance guarantee. [Research PR #16](https://github.com/panagiotagrosdouli/AETHER-AEGIS/pull/16) · [Research PR #17](https://github.com/panagiotagrosdouli/AETHER-AEGIS/pull/17).
+
 ## Research control center
 
-[**Recorded mission explorer — dashboard instructions**](dashboard/README.md)
+[**Download the interactive mission explorer (HTML)**](dashboard/index.html) · [Reproduction and scope](dashboard/README.md)
 
 A functional standalone research dashboard displays the final recorded SLAM map, actual reference trajectories, estimator-health diagnostics, applied commands and ROS topic counts. It includes a time scrubber, playback and topic filtering. The generator verifies the original artifact checksum and map counts; the map and reference coordinate views remain separate. This is recorded-data analysis, not a live robot controller.
 
