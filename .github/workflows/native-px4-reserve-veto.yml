@@ -1,0 +1,107 @@
+name: Native PX4 experimental reserve veto
+on:
+  push:
+    branches: [research/R01-sitl-reserve-veto-20261215]
+    paths: ['.github/workflows/native-px4-reserve-veto.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  flight-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GZ_RGB: /uav/rgbd_registered/image
+      GZ_DEPTH: /uav/rgbd_registered/depth_image
+      GZ_INFO: /uav/rgbd_registered/camera_info
+      GZ_CLOCK: auto
+      REGISTERED_RGBD: 'true'
+      INSTALL_SYSTEM_DEPS: '1'
+      AGENT_USE_ROS_DDS: '1'
+      AGENT_BUILD_JOBS: '2'
+      PX4_TAG: v1.17.0
+      PX4_MSGS_TAG: v1.17.0
+      AGENT_TAG: v2.4.3
+      AETHER_SITL_RESERVE_VETO: '1'
+      RTH_REVISION: d6063ddd4f26a3e9738b484c03c2677e98b45fb9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: PanagiotaGr/Risk-Aware-Return-to-Home-Policy-for-UAVs-under-Battery-Uncertainty-and-Wind-Disturbances
+          ref: d6063ddd4f26a3e9738b484c03c2677e98b45fb9
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: integration
+          persist-credentials: false
+      - name: Record actual revisions and run central tests
+        run: |
+          mkdir -p results/native-aerial
+          git rev-parse HEAD | tee results/native-aerial/upstream-revision.txt
+          test "$(cat results/native-aerial/upstream-revision.txt)" = "$RTH_REVISION"
+          printf '%s\n' "$GITHUB_SHA" > results/native-aerial/integration-revision.txt
+          printf '%s\n' "$GITHUB_RUN_ID" > results/native-aerial/run-id.txt
+          python3 -m unittest discover -s integration/tests -p test_native_aerial.py -v
+      - name: Test and prepare opt-in simulation-only reserve veto
+        run: |
+          PYTHONPATH=integration/scripts python3 -m unittest discover -s integration/scripts -p test_reserve_continuation.py -v
+          python3 integration/scripts/prepare_sitl_reserve_veto.py . integration/scripts/reserve_continuation.py
+          git diff -- risk_rth/planning/supervisor.py src/uav_planner/uav_planner/planner_node.py > results/native-aerial/reserve-veto.patch
+          sha256sum risk_rth/planning/reserve_continuation.py > results/native-aerial/reserve-veto-module.sha256
+      - name: Disable unrelated unavailable APT feed
+        run: bash scripts/sitl/ci_apt_sources.sh
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install native ROS and desktop capture packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-colcon-common-extensions python3-pip python3-yaml cmake build-essential ros-jazzy-fastrtps ros-jazzy-fastcdr libspdlog-dev ros-jazzy-ros-gz ros-jazzy-rtabmap-ros ros-jazzy-rviz2 ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap ros-jazzy-tf2-ros xvfb xauth openbox wmctrl ffmpeg libgl1-mesa-dri
+      - name: Prepare short native simulator dependency directory
+        run: bash scripts/sitl/ci_short_dependencies.sh
+      - name: Build pinned dependency stack
+        run: bash scripts/sitl/prepare_dependencies.sh
+      - name: Prepare ideal registered simulation camera
+        run: |
+          python3 scripts/sitl/prepare_registered_rgbd.py --px4-dir .deps/PX4-Autopilot --output results/registered-rgbd
+          echo "PX4_WORLD=registered_rgbd_lab" >> "$GITHUB_ENV"
+      - name: Build native PX4 SITL
+        run: |
+          cd -P "$PX4_DIR"
+          make px4_sitl_default
+      - name: Build ROS2 workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          rosdep update
+          rosdep install --from-paths src .deps/px4_msgs --ignore-src -r -y --rosdistro jazzy
+          bash scripts/sitl/build_ros2.sh
+          dpkg-query -W > results/native-aerial/packages.txt
+          for directory in "$PX4_DIR" "$PX4_MSGS_DIR" "$AGENT_DIR"; do
+            git -C "$directory" rev-parse HEAD
+          done > results/native-aerial/dependency-revisions.txt
+      - name: Run native high-risk flight with experimental veto and unchanged strict return gate
+        env:
+          ROS_DOMAIN_ID: '42'
+          PX4_TARGET: gz_x500_depth
+          REQUIRE_HOME_DISARM: 'true'
+          SITL_GUI: '0'
+          SITL_RVIZ: 'false'
+          RESULT_DIR: results/flight-diagnostic
+        run: bash scripts/sitl/verify_scenario.sh high_risk
+      - name: Archive actual PX4 logs even on failure
+        if: always() && env.PX4_DIR != ''
+        run: python3 scripts/sitl/collect_px4_evidence.py --px4-dir "$PX4_DIR" --output results/flight-diagnostic/native-px4
+      - name: Preserve success and failure evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-flight-reserve-veto-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            results/flight-diagnostic/
+            results/registered-rgbd/
+            results/native-aerial/
+            log/
+          if-no-files-found: warn
+          retention-days: 7
