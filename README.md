@@ -38,7 +38,7 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 | Actual desktop MP4, MCAP bag, logs and reports | [Original artifact ZIP (19.5 MB)](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) |
 | Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
 | Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
-| Controlled visual interruption | [Recovery experiment](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) — see live conclusion |
+| Controlled visual interruption | [Initial recovery job](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) cancelled during setup; [retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146618) |
 | Central planner on recorded SLAM maps | [Successful replay 49492437103](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49492437103) — 45/58 paths found |
 
 > The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
@@ -53,7 +53,7 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 [**Native PX4 workflow**](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490779722) · [Aerial validation gates](docs/NATIVE_AERIAL_SIMULATION.md)
 
-**Validation pending:** this workflow is not evidence of successful return or SLAM-guided flight until its recorded results are evaluated. The central 3D planner does not yet command the aircraft.
+**Initial run failed:** battery telemetry expired during early takeoff, the native RTL sequence was not observed, and no SLAM cloud was recorded. The [controlled retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49508146645) preserves the acceptance gates. The central 3D planner does not yet command the aircraft.
 
 ## Scientific evidence
 
