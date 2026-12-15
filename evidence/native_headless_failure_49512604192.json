@@ -1,0 +1,65 @@
+{
+  "scope": "Headless native PX4 SITL diagnostic, no concurrent SLAM; failed strict return gate.",
+  "run_id": 49512604192,
+  "artifact_id": 16866264370,
+  "integration_revision": "9426e5c50c1371c30f101686bd54474c827caa42",
+  "archive_sha256": "894befceb127c2525224880760f6195a73a0410348246c92a8184268f06a4ca8",
+  "ulog_sha256": "7978e74cc3ddd3f6c67c3e34d0d384d18e7f0d303d23016970c05d3cec1ff538",
+  "ulog_topics": {
+    "battery_status:0": {
+      "count": 235,
+      "first_s": 3.152,
+      "last_s": 49.752
+    },
+    "vehicle_land_detected:0": {
+      "count": 62,
+      "first_s": 2.824,
+      "last_s": 49.836
+    },
+    "vehicle_local_position:0": {
+      "count": 5789,
+      "first_s": 3.54,
+      "last_s": 49.844
+    },
+    "vehicle_status:0": {
+      "count": 103,
+      "first_s": 0,
+      "last_s": 49.368
+    }
+  },
+  "battery_invalid_minus_one_count": 235,
+  "ros_topic_counts": {
+    "wind": 600,
+    "px4_status": 573,
+    "px4_battery_raw": 286,
+    "px4_command_ack": 4,
+    "battery": 286,
+    "state": 14242,
+    "decision": 571,
+    "px4_command": 3
+  },
+  "ros_raw_battery_receipt_s": {
+    "first": 14.378320050999946,
+    "last": 298.373432546
+  },
+  "decisions": {
+    "CONTINUE_MISSION": 535,
+    "EMERGENCY_LAND": 36
+  },
+  "strict_probe": {
+    "state": true,
+    "action": false,
+    "px4_mode": "OFFBOARD",
+    "outbound": true,
+    "rtl_after_decision": false,
+    "home_disarmed": false,
+    "exit_code": 2
+  },
+  "passed": false,
+  "limitations": [
+    "Headless run changes several conditions together; cannot isolate a single root cause.",
+    "Different PX4 and ROS clocks/recording spans; counts are not loss-rate estimates.",
+    "No measured battery current or physical energy claim.",
+    "No new flight launched in this session; archived log analyzed with Python 3.13.5."
+  ]
+}
