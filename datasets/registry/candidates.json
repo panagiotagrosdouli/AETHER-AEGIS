@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "scope": "Candidate inventory only; no acquisition or license verified by this file.",
+  "datasets": [
+    {
+      "id": "euroc",
+      "name": "EuRoC MAV",
+      "purpose": "localization",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "tum_vi",
+      "name": "TUM-VI",
+      "purpose": "localization",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "ntu_viral",
+      "name": "NTU VIRAL",
+      "purpose": "localization and mapping",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "uzh_fpv",
+      "name": "UZH-FPV",
+      "purpose": "localization",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "kitti",
+      "name": "KITTI",
+      "purpose": "localization and semantics",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "redwood",
+      "name": "Redwood RGB-D",
+      "purpose": "mapping",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "tum_rgbd",
+      "name": "TUM RGB-D",
+      "purpose": "mapping",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "cmu_matrice",
+      "name": "CMU DJI Matrice 100 (DOI 10.1184/R1/12683453)",
+      "purpose": "energy",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "amovfly",
+      "name": "AMOVFLY",
+      "purpose": "energy",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "mvsec",
+      "name": "MVSEC",
+      "purpose": "event vision",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "dsec",
+      "name": "DSEC",
+      "purpose": "event vision",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "camvid",
+      "name": "CamVid",
+      "purpose": "segmentation",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "cityscapes",
+      "name": "Cityscapes",
+      "purpose": "segmentation",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "bdd100k",
+      "name": "BDD100K",
+      "purpose": "segmentation",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "imptc",
+      "name": "IMPTC",
+      "purpose": "motion forecasting",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "dlr",
+      "name": "DLR Urban Traffic",
+      "purpose": "motion forecasting",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "mrclam",
+      "name": "UTIAS MR.CLAM",
+      "purpose": "ground localization",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "scitos",
+      "name": "SCITOS G5",
+      "purpose": "control prediction",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    },
+    {
+      "id": "native_sitl",
+      "name": "Native ROS/Gazebo/PX4 generated data",
+      "purpose": "integrated simulation",
+      "status": "candidate",
+      "official_url": null,
+      "version": null,
+      "license": null,
+      "redistribution": null,
+      "files": []
+    }
+  ]
+}

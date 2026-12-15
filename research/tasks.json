@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "F01",
+      "owner": "foundation",
+      "title": "Resolve upstream contract, calibration and pairing audits",
+      "requires": [],
+      "acceptance": "Reproduce existing tests; versioned contracts, fit/calibration separation and actual disturbance-consumption evidence.",
+      "status": "planned"
+    },
+    {
+      "id": "D01",
+      "owner": "data",
+      "title": "Dataset registry and acquisition",
+      "requires": [],
+      "acceptance": "Verify official source and license, acquire manageable permitted sequences, record file hashes and source lineage; never commit raw restricted data.",
+      "status": "planned"
+    },
+    {
+      "id": "V01",
+      "owner": "localization",
+      "title": "Real-data VIO and estimator health",
+      "requires": [
+        "F01",
+        "D01"
+      ],
+      "acceptance": "Run complete recorded sequences, compare compatible estimators, report ATE/RPE, NEES/NIS, coverage and sharpness; preserve failed runs.",
+      "status": "planned"
+    },
+    {
+      "id": "M01",
+      "owner": "mapping",
+      "title": "Probabilistic 3D occupancy and map evaluation",
+      "requires": [
+        "D01"
+      ],
+      "acceptance": "Execute depth/point-cloud mapping with independent reference; distinguish known-pose mapping from SLAM; verify free/unknown space.",
+      "status": "planned"
+    },
+    {
+      "id": "E01",
+      "owner": "energy",
+      "title": "Measured-data energy and recovery forecasting",
+      "requires": [
+        "F01",
+        "D01"
+      ],
+      "acceptance": "Fit on training flights, evaluate chronological held-out flight energy and explicitly defined recovery events where observable.",
+      "status": "planned"
+    },
+    {
+      "id": "P01",
+      "owner": "planning",
+      "title": "3D exploration and trajectory planning",
+      "requires": [
+        "F01",
+        "M01"
+      ],
+      "acceptance": "Compare known-free search, RRT variants, frontier selection and feasible trajectory generation on frozen simulation scenarios.",
+      "status": "planned"
+    },
+    {
+      "id": "S01",
+      "owner": "perception",
+      "title": "Semantic segmentation and dynamic forecasts",
+      "requires": [
+        "D01"
+      ],
+      "acceptance": "Execute matched segmentation/forecast baselines with held-out data, class-specific metrics, calibration and latency.",
+      "status": "planned"
+    },
+    {
+      "id": "I01",
+      "owner": "integration",
+      "title": "Timestamped offline adapters and joint uncertainty",
+      "requires": [
+        "V01",
+        "M01",
+        "E01",
+        "P01"
+      ],
+      "acceptance": "Consume actual compatible subsystem outputs, validate clocks/frames/provenance, compare pose/map/energy ablations without pretending unrelated datasets share a clock.",
+      "status": "planned"
+    },
+    {
+      "id": "R01",
+      "owner": "simulation",
+      "title": "Native ROS 2 / Gazebo / PX4 mission",
+      "requires": [
+        "I01"
+      ],
+      "acceptance": "Run a simulated aerial mission using same-clock sensor data and independent reference, preserve all logs and failure outcomes; no hardware commands.",
+      "status": "planned"
+    },
+    {
+      "id": "G01",
+      "owner": "simulation",
+      "title": "Native ground-robot semantic navigation",
+      "requires": [
+        "I01",
+        "S01"
+      ],
+      "acceptance": "Run ground robot in dynamic Gazebo/Nav2 environment, independent reference, semantic/traversability ablations.",
+      "status": "planned"
+    },
+    {
+      "id": "A01",
+      "owner": "planning",
+      "title": "Active perception",
+      "requires": [
+        "V01",
+        "P01"
+      ],
+      "acceptance": "Compare information-gain and distance-only exploration on matched scenarios.",
+      "status": "planned"
+    },
+    {
+      "id": "N01",
+      "owner": "neuromorphic",
+      "title": "Event-camera and ANN/SNN research",
+      "requires": [
+        "D01",
+        "V01"
+      ],
+      "acceptance": "Run real event recordings and matched ANN/SNN evaluation; report latency and spike activity, not unmeasured hardware energy.",
+      "status": "planned"
+    },
+    {
+      "id": "L01",
+      "owner": "learning",
+      "title": "Adaptive learning in simulation",
+      "requires": [
+        "R01"
+      ],
+      "acceptance": "Compare fixed and learned policies on independent scenarios; no physical online adaptation.",
+      "status": "planned"
+    },
+    {
+      "id": "C01",
+      "owner": "collaboration",
+      "title": "Collaborative mapping and exploration",
+      "requires": [
+        "R01",
+        "G01"
+      ],
+      "acceptance": "Run two simulated robots with communication faults, report map/pose accuracy and communication cost.",
+      "status": "planned"
+    },
+    {
+      "id": "U01",
+      "owner": "dashboard",
+      "title": "Research dashboard and recorded replay",
+      "requires": [
+        "I01"
+      ],
+      "acceptance": "Render actual artifact data with source/mode labeling, 3D maps, telemetry and intervention traces; read-only.",
+      "status": "planned"
+    },
+    {
+      "id": "B01",
+      "owner": "validation",
+      "title": "Scientific benchmark and ablation suite",
+      "requires": [
+        "R01",
+        "G01",
+        "A01",
+        "S01",
+        "N01",
+        "L01",
+        "C01"
+      ],
+      "acceptance": "Freeze primary outcomes, run matched independent scenarios, report all failures, effect sizes and sequence/mission-level intervals.",
+      "status": "planned"
+    },
+    {
+      "id": "W01",
+      "owner": "research",
+      "title": "Research reports and reproducibility release",
+      "requires": [
+        "B01",
+        "U01"
+      ],
+      "acceptance": "Freeze code/data manifests and figures, verify literature and claim boundaries, prepare manuscript drafts.",
+      "status": "planned"
+    },
+    {
+      "id": "H01",
+      "owner": "research",
+      "title": "Hardware research protocol (planning only)",
+      "requires": [
+        "B01"
+      ],
+      "acceptance": "Document separate safety review, facilities and explicit authorization prerequisites; no physical operation.",
+      "status": "planned"
+    },
+    {
+      "id": "K01",
+      "owner": "research",
+      "title": "Optional scientific QA and nonclinical HRI",
+      "requires": [
+        "D01"
+      ],
+      "acceptance": "Evaluate scientific retrieval and synthetic nonclinical HRI separately; never connect either to actuation.",
+      "status": "planned"
+    }
+  ]
+}
