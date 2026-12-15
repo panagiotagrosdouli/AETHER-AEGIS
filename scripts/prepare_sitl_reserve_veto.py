@@ -21,7 +21,7 @@ def patch(supervisor, planner):
     supervisor=replace_once(supervisor,'        time_s: float = 0.0,\n    ) -> SupervisorDecision:', '        time_s: float = 0.0,\n        continuation_allowed: bool = True,\n    ) -> SupervisorDecision:')
     supervisor=replace_once(supervisor,'        selected = self.policy.select(candidates)', '        selected = self.policy.select(veto_candidates(candidates, continuation_allowed))')
     planner=replace_once(planner,'import math\nimport time','import math\nimport os\nimport time')
-    planner=replace_once(planner,'from risk_rth.planning.supervisor import RiskAwareMissionSupervisor','from risk_rth.planning.reserve_continuation import ReserveContinuation\nfrom risk_rth.planning.supervisor import RiskAwareMissionSupervisor')
+    planner=replace_once(planner,'from risk_rth.planning.sequential_policy import MissionAction, SequentialRiskPolicy','from risk_rth.planning.reserve_continuation import ReserveContinuation\nfrom risk_rth.planning.sequential_policy import MissionAction, SequentialRiskPolicy')
     planner=replace_once(planner,'        self.sitl_abort_latched = False','        self.sitl_abort_latched = False\n        self.reserve_guard = ReserveContinuation()')
     planner=replace_once(planner,'        if not self._sitl_inputs_ready():\n            return','        if not self._sitl_inputs_ready():\n            self.reserve_guard.reset()\n            return')
     planner=replace_once(planner,'        decision = self.supervisor.decide(','''        # Experimental veto only for armed SITL with explicit opt-in.
