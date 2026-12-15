@@ -65,6 +65,10 @@ The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal reg
 
 All original acceptance gates passed for the two ground missions and matched replay. The shadow planner publishes diagnostic paths only; Nav2 still controls the robot. The footprint result is offline and not a continuous clearance guarantee. [Research PR #16](https://github.com/panagiotagrosdouli/AETHER-AEGIS/pull/16) · [Research PR #17](https://github.com/panagiotagrosdouli/AETHER-AEGIS/pull/17).
 
+[<img src="assets/native-recovery/mission_active.png" alt="Actual native recovery mission" width="49%">](assets/native-recovery/mission.mp4) [<img src="assets/native-shadow/mission_active.png" alt="Actual native shadow-planning mission" width="49%">](assets/native-shadow/mission.mp4)
+
+[Recovery video](assets/native-recovery/mission.mp4) · [Recovery provenance](assets/native-recovery/manifest.json) · [Shadow-run video](assets/native-shadow/mission.mp4) · [Shadow provenance](assets/native-shadow/manifest.json). Actual Gazebo/RViz2 captures; the shadow path was not displayed in the upstream RViz configuration.
+
 ## Research control center
 
 [**Download the interactive mission explorer (HTML)**](dashboard/index.html) · [Reproduction and scope](dashboard/README.md)
