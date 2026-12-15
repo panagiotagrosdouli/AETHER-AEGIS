@@ -1,0 +1,78 @@
+{
+  "scope": "Offline planar inverse sensor mapping on native simulated LiDAR; known-pose reference and initial-reference-aligned estimated poses.",
+  "run_id": 49524496199,
+  "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+  "mcap_sha256": "e2e31d5ab22ef0a8d74092155c343ef599e114d672aec0e167e0c3f1963a5399",
+  "world_sha256": "e2bcde422e1d80e8a78f1529d677ef414ad213b726a2a36e27e56302bd5aebbe",
+  "resolution_m": 0.05,
+  "origin_xy": [
+    -2.1,
+    -2.6
+  ],
+  "shape_yx": [
+    104,
+    138
+  ],
+  "scans_used": 123,
+  "scan_stride": 5,
+  "static_boxes": [
+    "east_wall",
+    "nav_obstacle",
+    "north_wall",
+    "south_wall",
+    "west_wall"
+  ],
+  "maps": {
+    "/nav/odom": {
+      "observed_cells": 13489,
+      "unobserved_cells": 863,
+      "occupied_cells": 1317,
+      "free_cells": 11574,
+      "ambiguous_observed_cells": 598,
+      "occupied_near_static_boundary": 559,
+      "occupied_static_agreement": 0.42444950645406226,
+      "reference_surface_cells": 498,
+      "reference_surface_covered": 284,
+      "reference_surface_coverage": 0.570281124497992,
+      "free_inside_static_boxes": 563,
+      "grid_file": "nav_odom.npy",
+      "grid_sha256": "639cf444fa5125e2c4deef707650faf8ef8c3ba28abbd6c56ec6a44a8a6948e6"
+    },
+    "/wheel/odom": {
+      "observed_cells": 13856,
+      "unobserved_cells": 496,
+      "occupied_cells": 881,
+      "free_cells": 12769,
+      "ambiguous_observed_cells": 206,
+      "occupied_near_static_boundary": 591,
+      "occupied_static_agreement": 0.6708286038592508,
+      "reference_surface_cells": 498,
+      "reference_surface_covered": 343,
+      "reference_surface_coverage": 0.6887550200803213,
+      "free_inside_static_boxes": 584,
+      "grid_file": "wheel_odom.npy",
+      "grid_sha256": "ddb1373debfaac5311ee234d98800d724034b18fcea48e13d8844198db2069d0"
+    },
+    "/ground_truth/odom": {
+      "observed_cells": 12382,
+      "unobserved_cells": 1970,
+      "occupied_cells": 525,
+      "free_cells": 11851,
+      "ambiguous_observed_cells": 6,
+      "occupied_near_static_boundary": 504,
+      "occupied_static_agreement": 0.96,
+      "reference_surface_cells": 498,
+      "reference_surface_covered": 477,
+      "reference_surface_coverage": 0.9578313253012049,
+      "free_inside_static_boxes": 186,
+      "grid_file": "ground_truth_odom.npy",
+      "grid_sha256": "fe40f0d465f2d16e300e2ce960282e3883484f4bb6d8f7ef50225e91f44421cb"
+    }
+  },
+  "limitations": [
+    "Static SDF collision boundaries only; moving obstacle not in reference, so disagreement is not a pure false positive rate.",
+    "All methods use common first reference pose, then VIO/wheel relative pose or simulator truth; offline interpolation can use future samples. Assumes comparable planar body frames.",
+    "Half-cell ray sampling approximation, one update per scan per cell; prior .5, hit .7, free .3, log odds clipped to +/-4. Not calibrated probabilities.",
+    "One native simulated environment, no physical measurements, no 3D or pose graph optimization. Reference is used for known-pose mapping, not for estimating subsequent VIO/wheel poses."
+  ]
+}
