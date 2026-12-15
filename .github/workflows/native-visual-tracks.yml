@@ -1,0 +1,52 @@
+name: Native visual tracking reproduction
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/visual_tracks/**'
+      - 'scripts/audit_ground_rpe.py'
+      - 'evidence/native_visual_tracks_20261215.json'
+      - '.github/workflows/native-visual-tracks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual-tracking:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned dependencies
+        run: python -m pip install numpy==2.3.5 opencv-python-headless==4.13.0.92
+      - name: Test image decode and tracking
+        run: python -m unittest discover -s benchmarks/visual_tracks -v
+      - name: Retrieve original native ground recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/visual"
+          curl --fail --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16862138653/zip" -o "${RUNNER_TEMP}/visual/recovery.zip"
+          curl --fail --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16870998109/zip" -o "${RUNNER_TEMP}/visual/dynamic.zip"
+      - name: Reproduce actual camera tracking statistics
+        run: |
+          mkdir -p results/visual
+          python benchmarks/visual_tracks/visual_track_audit.py "${RUNNER_TEMP}/visual/recovery.zip" "${RUNNER_TEMP}/visual/dynamic.zip" > results/visual/report.json
+          python - <<'PY'
+          import json
+          assert json.load(open('results/visual/report.json')) == json.load(open('evidence/native_visual_tracks_20261215.json'))
+          print('Pinned native visual tracking statistics reproduced')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-visual-tracks-${{ github.run_id }}
+          path: results/visual/report.json
+          if-no-files-found: warn
+          retention-days: 7
