@@ -1,0 +1,48 @@
+{
+  "run_id": 49512604192,
+  "archive_sha256": "894befceb127c2525224880760f6195a73a0410348246c92a8184268f06a4ca8",
+  "telemetry_sha256": "b09fb6a8697e160da5bf4a9353f3f4aa67cc2a0a7335e73ae77b2b8066684732",
+  "observations": 47,
+  "first_emergency_s": 40.515845528,
+  "results": [
+    {
+      "horizon_s": 1.0,
+      "matched_targets": 19,
+      "first_shadow_warning_s": 39.51590693100002,
+      "first_warning_prediction_wh": -0.05277851592982197,
+      "lead_to_recorded_emergency_s": 0.9999385969999821,
+      "mae_wh": {
+        "persistence": 0.41622559819878885,
+        "trailing_slope": 0.03566087976197353
+      }
+    },
+    {
+      "horizon_s": 2.0,
+      "matched_targets": 19,
+      "first_shadow_warning_s": 38.51596784499998,
+      "first_warning_prediction_wh": -0.052704781366838094,
+      "lead_to_recorded_emergency_s": 1.9998776830000224,
+      "mae_wh": {
+        "persistence": 0.8451146488315145,
+        "trailing_slope": 0.07760961840588351
+      }
+    },
+    {
+      "horizon_s": 5.0,
+      "matched_targets": 14,
+      "first_shadow_warning_s": 35.51608773999999,
+      "first_warning_prediction_wh": -0.23817578037542786,
+      "lead_to_recorded_emergency_s": 4.999757788000011,
+      "mae_wh": {
+        "persistence": 2.2174254556889537,
+        "trailing_slope": 0.2889623775171885
+      }
+    }
+  ],
+  "limitations": [
+    "One previously examined failed SITL run; exploratory, not independent validation.",
+    "Receipt-time association, nominal zero-wind model, no actual electrical energy or probability calibration.",
+    "Forecast uses current and past observations; future targets only for scoring. Matched target tolerance 0.1 s; windows overlap.",
+    "Shadow warning is not a return command or evidence that return would succeed."
+  ]
+}
