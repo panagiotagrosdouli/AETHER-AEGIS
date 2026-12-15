@@ -1,0 +1,93 @@
+{
+  "scope": "Offline planar scan-to-scan odometry on a new native simulated mission; no loop closure or physical SLAM claim.",
+  "run_id": 49524496199,
+  "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+  "mcap_sha256": "e2e31d5ab22ef0a8d74092155c343ef599e114d672aec0e167e0c3f1963a5399",
+  "scan_count": 615,
+  "beam_endpoints_min": 721,
+  "beam_endpoints_max": 721,
+  "static_base_to_scan_xyz_xyzw": [
+    0.0,
+    0.0,
+    0.18,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "pose_count": 615,
+  "fit": {
+    "successful_pairs": 614,
+    "failures": [],
+    "median_fit_rmse_m": 0.012099020538046311,
+    "median_inlier_fraction": 1.0
+  },
+  "interval_ns": [
+    600000000,
+    48790000000
+  ],
+  "results": [
+    {
+      "horizon_s": 1,
+      "attempted": 48,
+      "matched": 48,
+      "models": {
+        "/lidar_icp": {
+          "translation_rmse_m": 0.041833607581369746,
+          "yaw_rmse_deg": 4.834806034664525
+        },
+        "/nav/odom": {
+          "translation_rmse_m": 0.02645215479755708,
+          "yaw_rmse_deg": 0.631723409045284
+        },
+        "/wheel/odom": {
+          "translation_rmse_m": 0.0008891933062441248,
+          "yaw_rmse_deg": 1.1563989854435512
+        }
+      }
+    },
+    {
+      "horizon_s": 2,
+      "attempted": 24,
+      "matched": 24,
+      "models": {
+        "/lidar_icp": {
+          "translation_rmse_m": 0.08104075954207135,
+          "yaw_rmse_deg": 9.46084919425232
+        },
+        "/nav/odom": {
+          "translation_rmse_m": 0.04760437916922707,
+          "yaw_rmse_deg": 1.1354026537580837
+        },
+        "/wheel/odom": {
+          "translation_rmse_m": 0.003056851921566006,
+          "yaw_rmse_deg": 2.170820004032319
+        }
+      }
+    },
+    {
+      "horizon_s": 5,
+      "attempted": 9,
+      "matched": 9,
+      "models": {
+        "/lidar_icp": {
+          "translation_rmse_m": 0.206536487803237,
+          "yaw_rmse_deg": 21.77578588492569
+        },
+        "/nav/odom": {
+          "translation_rmse_m": 0.10437452569614143,
+          "yaw_rmse_deg": 2.4000058115006513
+        },
+        "/wheel/odom": {
+          "translation_rmse_m": 0.023962707403391088,
+          "yaw_rmse_deg": 3.038612382352438
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Raw /scan includes moving obstacles. Identity initialization, fixed 0.25 m correspondence limit, 80% trimming, at most 25 iterations. No map optimization or loop closure.",
+    "Ground truth used only for evaluation. Shared nonoverlapping simulator-time windows; max interpolation bracket 100 ms. Planar base_footprint equivalence assumed, not independently verified.",
+    "One repeated scripted native environment, no physical data or independent environment generalization. Fit residual is not ground truth error."
+  ]
+}
