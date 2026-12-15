@@ -39,7 +39,7 @@ A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stere
 | Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
 | Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
 | Controlled visual interruption | [Recovery experiment](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) — see live conclusion |
-| Central planner on recorded SLAM maps | [Replay retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491984148) — see live conclusion |
+| Central planner on recorded SLAM maps | [Replay diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md) — two import failures; corrected environment, verification pending |
 
 > The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
 
@@ -169,7 +169,7 @@ Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/A
 
 - [Ground robot workflow](.github/workflows/native-ros2-slam.yml): dynamic crossing or controlled visual dropout.
 - [PX4 aerial workflow](.github/workflows/native-px4-slam.yml): native return and concurrent SLAM.
-- [Recorded SLAM replay](.github/workflows/native-map-replay.yml): consumes the original MCAP artifact; [initial dependency failure](docs/SLAM_REPLAY_DIAGNOSTICS.md) retained.
+- [Recorded SLAM replay](.github/workflows/native-map-replay.yml): consumes the original MCAP artifact; [import failure diagnostics](docs/SLAM_REPLAY_DIAGNOSTICS.md) retained.
 
 ## Repository map
 
