@@ -1,0 +1,89 @@
+{
+  "scope": "Simulated sensor depth backprojection in per-frame optical coordinates; no registration, pose estimation, fused map or independent geometric accuracy claim.",
+  "stride_pixels": 4,
+  "runs": {
+    "49490779722": {
+      "archive_sha256": "7a49299b658cd95657bbdc0793af19b127e2b62ef31ed343160f6a4a0648a571",
+      "database_sha256": "a1e142e57a6ed5d627cc99c087820909cbce22c58b3305c83de5a1b63c2551f7",
+      "repeated_consecutive_depth_payloads": 66,
+      "distinct_depth_payloads": 2,
+      "frames": [
+        {
+          "node_id": 1,
+          "depth_blob_sha256": "100d3e9e4bb1a9f1e0571b41ea386fc877f29ca9c6c1ff912d16001e72343c04",
+          "calibration_sha256": "1179b8820d042213495e39dd68a6376fdd281ffc73b5cc61527f467983accdf4",
+          "width": 640,
+          "height": 480,
+          "valid_pixels": 307200,
+          "depth_min_m": 0.19496679306030273,
+          "depth_median_m": 0.2831847667694092,
+          "depth_max_m": 0.485500693321228,
+          "fx": 467.74270306499267,
+          "fy": 467.74270306499267,
+          "cx": 320.0,
+          "cy": 240.0,
+          "points": 19200,
+          "cloud_file": "49490779722-node-1-optical.ply",
+          "cloud_sha256": "3b0e4f9588e85502fe8afc50ff59abe6cd7b6d078e881c43973a3d8a0d9df726",
+          "comparison_to_first": null
+        },
+        {
+          "node_id": 2,
+          "depth_blob_sha256": "b23dfb7b441f1fb3942aa50a3791880ea9c2c78215a95efeb6c70048750fb7db",
+          "calibration_sha256": "1179b8820d042213495e39dd68a6376fdd281ffc73b5cc61527f467983accdf4",
+          "width": 640,
+          "height": 480,
+          "valid_pixels": 307200,
+          "depth_min_m": 0.19496862590312958,
+          "depth_median_m": 0.2831873297691345,
+          "depth_max_m": 0.4855048954486847,
+          "fx": 467.74270306499267,
+          "fy": 467.74270306499267,
+          "cx": 320.0,
+          "cy": 240.0,
+          "points": 19200,
+          "cloud_file": "49490779722-node-2-optical.ply",
+          "cloud_sha256": "7b873dc1781b7212d63318c3e0def47f307e78ec9ba0b4be33b447f1af49348e",
+          "comparison_to_first": {
+            "common_valid_pixels": 307200,
+            "mean_abs_depth_difference_m": 3.261015663156286e-06,
+            "max_abs_depth_difference_m": 0.015481710433959961,
+            "pixels_changed_over_1mm": 25
+          }
+        }
+      ]
+    },
+    "49508146645": {
+      "archive_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+      "database_sha256": "e8cff7cc994868323125706ad654f1b4a2caff7f0d502cc62b519863843c7f0e",
+      "repeated_consecutive_depth_payloads": 69,
+      "distinct_depth_payloads": 1,
+      "frames": [
+        {
+          "node_id": 1,
+          "depth_blob_sha256": "b23dfb7b441f1fb3942aa50a3791880ea9c2c78215a95efeb6c70048750fb7db",
+          "calibration_sha256": "1179b8820d042213495e39dd68a6376fdd281ffc73b5cc61527f467983accdf4",
+          "width": 640,
+          "height": 480,
+          "valid_pixels": 307200,
+          "depth_min_m": 0.19496862590312958,
+          "depth_median_m": 0.2831873297691345,
+          "depth_max_m": 0.4855048954486847,
+          "fx": 467.74270306499267,
+          "fy": 467.74270306499267,
+          "cx": 320.0,
+          "cy": 240.0,
+          "points": 19200,
+          "cloud_file": "49508146645-node-1-optical.ply",
+          "cloud_sha256": "7b873dc1781b7212d63318c3e0def47f307e78ec9ba0b4be33b447f1af49348e",
+          "comparison_to_first": null
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Pinned failed native flights, not physical RGB-D recordings.",
+    "Only unique compressed depth payloads projected. No motion inference from identical payloads alone.",
+    "Depth interpretation follows RTAB-Map legacy float-byte PNG and archived zero-distortion calibration. No world-frame extrinsic applied."
+  ]
+}
