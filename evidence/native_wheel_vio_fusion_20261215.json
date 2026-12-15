@@ -107,7 +107,7 @@
             },
             "vio": {
               "translation_rmse_m": 0.04039248740598421,
-              "yaw_rmse_deg": 0.6858716196241861
+              "yaw_rmse_deg": 0.6858716196241872
             },
             "wheel": {
               "translation_rmse_m": 0.002870288475043008,
