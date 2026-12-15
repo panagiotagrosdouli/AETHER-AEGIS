@@ -1,0 +1,46 @@
+{
+  "run_id": 49508146645,
+  "artifact_id": 16865035582,
+  "mcap_sha256": "02f2cf11e24a513d08b3e7f51460e5ea06bae94aa1c89c7c709e4cba9b33a015",
+  "messages": 50512,
+  "topic_counts": {
+    "/clock": 34616,
+    "/fmu/out/battery_status_v1": 4,
+    "/fmu/out/failsafe_flags": 244,
+    "/fmu/out/vehicle_command_ack": 4,
+    "/fmu/out/vehicle_status_v1": 261,
+    "/tf": 5999,
+    "/tf_static": 1,
+    "/uav/battery": 4,
+    "/uav/mission_supervisor/decision": 16,
+    "/uav/slam/cloud_map": 1,
+    "/uav/slam/odom": 148,
+    "/uav/slam/odom_info": 148,
+    "/uav/slam/rgb/camera_info": 2078,
+    "/uav/state": 6375,
+    "/uav/wind": 613
+  },
+  "chunks": 14,
+  "crc_checked": 0,
+  "clock_log_span_s": 318.238000173,
+  "clock_sim_span_s": 138.46,
+  "clock_sim_to_log_ratio": 0.4350831765054161,
+  "clock_backwards_count": 0,
+  "clock_median_log_gap_s": 0.004106846,
+  "battery_log_gap_s": [
+    0.064693161,
+    2.067843493,
+    2.236159207
+  ],
+  "battery_log_relative_first_clock_s": [
+    15.52828026,
+    15.592973421,
+    17.660816914,
+    19.896976121
+  ],
+  "limitations": [
+    "Log timestamps are recorder timestamps; no exact PX4 boot-to-ROS mapping established.",
+    "Ratio is average clock advancement over recorded log-time span, not a causal attribution of DDS behavior.",
+    "Only uncompressed MCAP and little-endian ROS Clock CDR supported."
+  ]
+}
