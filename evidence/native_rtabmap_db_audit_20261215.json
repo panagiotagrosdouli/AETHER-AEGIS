@@ -1,0 +1,99 @@
+{
+  "scope": "Recorded RTAB-Map database structure and diversity audit, failed native SITL runs, not a reconstruction or SLAM accuracy claim.",
+  "runs": {
+    "49490779722": {
+      "archive_sha256": "7a49299b658cd95657bbdc0793af19b127e2b62ef31ed343160f6a4a0648a571",
+      "database_sha256": "a1e142e57a6ed5d627cc99c087820909cbce22c58b3305c83de5a1b63c2551f7",
+      "database_bytes": 17448960,
+      "database_version": "0.23.14",
+      "nodes": 68,
+      "map_ids": [
+        0
+      ],
+      "node_weights": {
+        "-9": 67,
+        "0": 1
+      },
+      "node_stamp_span_s": 126.536,
+      "stored_pose_max_displacement_m": 1.7218291223384173e-05,
+      "stored_pose_path_length_m": 2.8522710052287355e-05,
+      "nonnull_ground_truth_poses": 0,
+      "rgb_payloads": 68,
+      "unique_rgb_payloads": 4,
+      "unique_depth_payloads": 2,
+      "unique_rgb_depth_pairs": 4,
+      "unique_calibration_payloads": 2,
+      "depth_png_headers": [
+        [
+          640,
+          480,
+          8,
+          6
+        ]
+      ],
+      "feature_rows": 51552,
+      "finite_feature_xyz": 51552,
+      "links_by_numeric_type": {
+        "1": 67
+      },
+      "self_links": 0,
+      "null_link_transforms": 67,
+      "valid_link_transforms": 0,
+      "structural_connected_components": 1,
+      "admin_optimized_cloud_present": false,
+      "admin_optimized_poses_present": false,
+      "admin_optimized_ids_present": false,
+      "admin_optimized_map_present": false
+    },
+    "49508146645": {
+      "archive_sha256": "db925f6a1cc7aa60970fc4c6c2a50b2e147bd9032d9bb448b9851c9dd6bd91a7",
+      "database_sha256": "e8cff7cc994868323125706ad654f1b4a2caff7f0d502cc62b519863843c7f0e",
+      "database_bytes": 18030592,
+      "database_version": "0.23.14",
+      "nodes": 70,
+      "map_ids": [
+        0
+      ],
+      "node_weights": {
+        "-9": 69,
+        "0": 1
+      },
+      "node_stamp_span_s": 127.136,
+      "stored_pose_max_displacement_m": 1.6465544853374362e-09,
+      "stored_pose_path_length_m": 1.6465545159135234e-09,
+      "nonnull_ground_truth_poses": 0,
+      "rgb_payloads": 70,
+      "unique_rgb_payloads": 2,
+      "unique_depth_payloads": 1,
+      "unique_rgb_depth_pairs": 2,
+      "unique_calibration_payloads": 2,
+      "depth_png_headers": [
+        [
+          640,
+          480,
+          8,
+          6
+        ]
+      ],
+      "feature_rows": 53808,
+      "finite_feature_xyz": 53808,
+      "links_by_numeric_type": {
+        "1": 69
+      },
+      "self_links": 0,
+      "null_link_transforms": 69,
+      "valid_link_transforms": 0,
+      "structural_connected_components": 1,
+      "admin_optimized_cloud_present": false,
+      "admin_optimized_poses_present": false,
+      "admin_optimized_ids_present": false,
+      "admin_optimized_map_present": false
+    }
+  },
+  "limitations": [
+    "Distinct compressed payload bytes are not a metric of visual motion or exact decoded-image diversity. PNG headers checked, not pixel depth units.",
+    "Stored pose displacement is internal odometry, not independent truth. All-zero ground truth treated as absent; no ATE/RPE or map geometry accuracy.",
+    "Numeric link types and weights reported without interpreting them as accepted keyframes or validated loop closures. Connectivity does not imply good geometry.",
+    "Absent Admin optimized cloud does not imply absence of every possible published cloud. No new native flight or mapping run."
+  ]
+}
