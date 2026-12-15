@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "task": "D01",
+  "source": "https://github.com/YujiaoHu/AMOVFLY-Dataset/tree/67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "revision": "67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "scope": "Exact file bytes decoded from GitHub base64 API, independently Git-blob SHA-1 verified, SHA-256 computed; raw data processed in memory only, not retained or redistributed.",
+  "execution": "JavaScript V8 connector session, SHA-1 and SHA-256 abc known-vector tests passed; all four Git blob comparisons passed; strictly increasing time and finite voltage/current validated.",
+  "license": "No explicit redistribution license verified; raw data and sample values not published. See prior AMOVFLY pilot.",
+  "units": {
+    "time": "s",
+    "voltage": "V",
+    "current": "A",
+    "energy": "Wh"
+  },
+  "gap_rule": "Intervals strictly greater than twice per-recording median; diagnostic threshold, not a sensor dropout ground truth.",
+  "records": [
+    {
+      "speed_setting": 2,
+      "path": "FAFS/FAFS/UavY_P0A10S2_1.csv",
+      "bytes": 1149162,
+      "sha256": "9e39535a96e2debe23763380b848b7aae9f090522256fd31ed8aebdf4c8cb86b",
+      "git_blob_sha1": "ce4bc1da322fc86121c8439733290de3efd21fd7",
+      "rows": 3316,
+      "duration_s": 666.3599998950958,
+      "energy_wh": 36.858030327876506,
+      "median_interval_s": 0.20000004768371582,
+      "min_interval_s": 0.16000008583068848,
+      "max_interval_s": 0.3300001621246338,
+      "intervals_over_twice_median": 0
+    },
+    {
+      "speed_setting": 4,
+      "path": "FAFS/FAFS/UavY_P0A10S4_1.csv",
+      "bytes": 1038897,
+      "sha256": "d0add81442815a7ad1ee4156c4dd7c54a4242435b9f725b1858a0f3fd8128f73",
+      "git_blob_sha1": "edbe2ebbd3c070bff2658ddd145b41eeba4e6952",
+      "rows": 2975,
+      "duration_s": 594.7999999523163,
+      "energy_wh": 33.92132546727715,
+      "median_interval_s": 0.20000004768371582,
+      "min_interval_s": 0.1700000762939453,
+      "max_interval_s": 0.23000001907348633,
+      "intervals_over_twice_median": 0
+    },
+    {
+      "speed_setting": 6,
+      "path": "FAFS/FAFS/UavY_P0A10S6_1.csv",
+      "bytes": 976561,
+      "sha256": "5390ee892e933c703c7f6c7cde9acb4e2aabf2038ab41787dbd00020f4c32682",
+      "git_blob_sha1": "3b778138b22e35aaac3ed82bf30e1d126f91a1b1",
+      "rows": 2784,
+      "duration_s": 556.6099998950958,
+      "energy_wh": 33.00444536947639,
+      "median_interval_s": 0.20000004768371582,
+      "min_interval_s": 0.1699998378753662,
+      "max_interval_s": 0.24000000953674316,
+      "intervals_over_twice_median": 0
+    },
+    {
+      "speed_setting": 8,
+      "path": "FAFS/FAFS/UavY_P0A10S8_1.csv",
+      "bytes": 918035,
+      "sha256": "737273ef887d1c4706e2a4d86926d3e80de4e367532a5871258c0b7c8efdf74b",
+      "git_blob_sha1": "00ee6fb6482dab94ac93b0697e8046151e5aa9ea",
+      "rows": 2607,
+      "duration_s": 521.2099997997284,
+      "energy_wh": 32.014594479998244,
+      "median_interval_s": 0.20000004768371582,
+      "min_interval_s": 0.15000009536743164,
+      "max_interval_s": 0.25,
+      "intervals_over_twice_median": 0
+    }
+  ],
+  "limitations": [
+    "Only four prepared CSVs from one UAV; not complete dataset acquisition.",
+    "No independent ground truth or calibration audit.",
+    "No inference about raw sensor synchronization or actual missing samples from interval gaps.",
+    "No raw data retained; aggregate byte-integrity and electrical telemetry audit only."
+  ]
+}
