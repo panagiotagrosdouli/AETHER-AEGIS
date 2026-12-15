@@ -1,0 +1,280 @@
+{
+  "scope": "Exploratory offline planar relative-motion component ablation on native simulated recordings.",
+  "step_ms": 20,
+  "runs": {
+    "49490416145": {
+      "archive_sha256": "ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659",
+      "mcap_sha256": "0efb54aad324b5b6731bddaf20df9885c3c222b3e4c1e07efe96f5acf19ae9c7",
+      "interval_ns": [
+        408000000,
+        49028000000
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 48,
+          "matched": 47,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0007858915173174809,
+              "yaw_rmse_deg": 0.5847877674356936
+            },
+            "vio": {
+              "translation_rmse_m": 0.024254930546901556,
+              "yaw_rmse_deg": 0.5847877674356936
+            },
+            "wheel": {
+              "translation_rmse_m": 0.0008196670964915002,
+              "yaw_rmse_deg": 1.0609154402243581
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 24,
+          "matched": 23,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.002554747604841425,
+              "yaw_rmse_deg": 1.110426688980837
+            },
+            "vio": {
+              "translation_rmse_m": 0.04539886283452703,
+              "yaw_rmse_deg": 1.1104266889808343
+            },
+            "wheel": {
+              "translation_rmse_m": 0.002666997512533987,
+              "yaw_rmse_deg": 2.051726733666477
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 9,
+          "matched": 8,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.015273829353461508,
+              "yaw_rmse_deg": 2.6586178063641026
+            },
+            "vio": {
+              "translation_rmse_m": 0.09648112358270243,
+              "yaw_rmse_deg": 2.6586178063641013
+            },
+            "wheel": {
+              "translation_rmse_m": 0.020314062446698936,
+              "yaw_rmse_deg": 2.762497714962753
+            }
+          }
+        }
+      ]
+    },
+    "49508146618": {
+      "archive_sha256": "d9077be2ccc6a254135ffacfd78733b059dfc8fc7f3e9afdfe7b215017b36deb",
+      "mcap_sha256": "7e7055831ac0285b602aceacafb761ea8efdb3898aef9d51bb82cbc0fb24d5f8",
+      "interval_ns": [
+        34000000,
+        34136000000
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 34,
+          "matched": 30,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0004529042999948774,
+              "yaw_rmse_deg": 0.39276348356270363
+            },
+            "vio": {
+              "translation_rmse_m": 0.02352057136154813,
+              "yaw_rmse_deg": 0.3927634835627034
+            },
+            "wheel": {
+              "translation_rmse_m": 0.0008466480196685532,
+              "yaw_rmse_deg": 1.1402263954588987
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 17,
+          "matched": 14,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0011020320362266744,
+              "yaw_rmse_deg": 0.6858716196241861
+            },
+            "vio": {
+              "translation_rmse_m": 0.04039248740598421,
+              "yaw_rmse_deg": 0.6858716196241872
+            },
+            "wheel": {
+              "translation_rmse_m": 0.002870288475043008,
+              "yaw_rmse_deg": 2.1826091495090583
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 6,
+          "matched": 4,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.006683528806874235,
+              "yaw_rmse_deg": 1.339326052565881
+            },
+            "vio": {
+              "translation_rmse_m": 0.09021057129026407,
+              "yaw_rmse_deg": 1.3393260525658819
+            },
+            "wheel": {
+              "translation_rmse_m": 0.022808533237961844,
+              "yaw_rmse_deg": 3.212621673997269
+            }
+          }
+        }
+      ]
+    },
+    "49508717128": {
+      "archive_sha256": "aebc631af1c9dd2b7c56b0927e7b5055e31187ad4179684f2e06dc0171abeac1",
+      "mcap_sha256": "3020f3f9575d16b46b2fd256303bcb0bb4c2b5d4b53f2f541a574b24435b06a8",
+      "interval_ns": [
+        34000000,
+        42126000000
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 42,
+          "matched": 41,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0010690580131644915,
+              "yaw_rmse_deg": 0.9936402472507124
+            },
+            "vio": {
+              "translation_rmse_m": 0.03762200685403399,
+              "yaw_rmse_deg": 0.9936402472507112
+            },
+            "wheel": {
+              "translation_rmse_m": 0.000950340989804344,
+              "yaw_rmse_deg": 1.3950909894143702
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 21,
+          "matched": 20,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.004103294677024796,
+              "yaw_rmse_deg": 1.5496143811584877
+            },
+            "vio": {
+              "translation_rmse_m": 0.060202964698064486,
+              "yaw_rmse_deg": 1.5496143811584824
+            },
+            "wheel": {
+              "translation_rmse_m": 0.003600898212907876,
+              "yaw_rmse_deg": 2.6140212747663
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 8,
+          "matched": 7,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.024576582013638257,
+              "yaw_rmse_deg": 4.018989935273444
+            },
+            "vio": {
+              "translation_rmse_m": 0.153450649150171,
+              "yaw_rmse_deg": 4.0189899352734475
+            },
+            "wheel": {
+              "translation_rmse_m": 0.023628649474525816,
+              "yaw_rmse_deg": 5.413875468983897
+            }
+          }
+        }
+      ]
+    },
+    "49524496199": {
+      "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+      "mcap_sha256": "e2e31d5ab22ef0a8d74092155c343ef599e114d672aec0e167e0c3f1963a5399",
+      "interval_ns": [
+        34000000,
+        48790000000
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "attempted": 48,
+          "matched": 47,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0008814616577433945,
+              "yaw_rmse_deg": 0.5365138335131724
+            },
+            "vio": {
+              "translation_rmse_m": 0.027867513522557914,
+              "yaw_rmse_deg": 0.5365138335131718
+            },
+            "wheel": {
+              "translation_rmse_m": 0.0008944166342040684,
+              "yaw_rmse_deg": 1.0843885588645987
+            }
+          }
+        },
+        {
+          "horizon_s": 2,
+          "attempted": 24,
+          "matched": 23,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.0024723813369977718,
+              "yaw_rmse_deg": 1.0025278433927607
+            },
+            "vio": {
+              "translation_rmse_m": 0.05331827671872053,
+              "yaw_rmse_deg": 1.0025278433927596
+            },
+            "wheel": {
+              "translation_rmse_m": 0.00395897330897477,
+              "yaw_rmse_deg": 2.065668660364206
+            }
+          }
+        },
+        {
+          "horizon_s": 5,
+          "attempted": 9,
+          "matched": 8,
+          "models": {
+            "fusion": {
+              "translation_rmse_m": 0.01602539711220826,
+              "yaw_rmse_deg": 2.5902550861872653
+            },
+            "vio": {
+              "translation_rmse_m": 0.1106723543668648,
+              "yaw_rmse_deg": 2.5902550861872604
+            },
+            "wheel": {
+              "translation_rmse_m": 0.02573497622445051,
+              "yaw_rmse_deg": 3.590014986791354
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Wheel translation and navigation VIO yaw may share information; no independence or covariance consistency claim.",
+    "Offline interpolation can use future samples; reset at each window, not a continuous estimator or online control.",
+    "Same scripted environment; previously examined recordings, no independent generalization. Assumes comparable planar body frames.",
+    "Identical complete-window availability for all methods; unavailable interior samples exclude windows. No fitted weights or global alignment."
+  ]
+}
