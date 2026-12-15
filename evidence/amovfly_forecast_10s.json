@@ -1,0 +1,226 @@
+{
+  "scope": "Exploratory causal 10-second electrical energy forecast on measured prepared AMOVFLY files. Three fitting flights, five different file evaluation flights; not an untouched preregistered test.",
+  "source": "https://github.com/YujiaoHu/AMOVFLY-Dataset/tree/67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "revision": "67069ed00ddbebd62b71aa9bb1272415e9b15ff8",
+  "horizon_s": 10,
+  "training_pooled_power_w": 205.53848080097745,
+  "self_checks_passed": 5,
+  "flights": [
+    {
+      "altitude_setting": 10,
+      "speed_setting": 2,
+      "blob": "ce4bc1da322fc86121c8439733290de3efd21fd7",
+      "split": "train",
+      "path": "FAFS/FAFS/UavY_P0A10S2_1.csv",
+      "rows": 3316,
+      "duration_s": 666.3599998950958,
+      "total_wh": 36.858030327876506
+    },
+    {
+      "altitude_setting": 10,
+      "speed_setting": 4,
+      "blob": "edbe2ebbd3c070bff2658ddd145b41eeba4e6952",
+      "split": "train",
+      "path": "FAFS/FAFS/UavY_P0A10S4_1.csv",
+      "rows": 2975,
+      "duration_s": 594.7999999523163,
+      "total_wh": 33.92132546727715
+    },
+    {
+      "altitude_setting": 10,
+      "speed_setting": 6,
+      "blob": "3b778138b22e35aaac3ed82bf30e1d126f91a1b1",
+      "split": "train",
+      "path": "FAFS/FAFS/UavY_P0A10S6_1.csv",
+      "rows": 2784,
+      "duration_s": 556.6099998950958,
+      "total_wh": 33.00444536947639
+    },
+    {
+      "altitude_setting": 10,
+      "speed_setting": 8,
+      "blob": "00ee6fb6482dab94ac93b0697e8046151e5aa9ea",
+      "split": "evaluation",
+      "path": "FAFS/FAFS/UavY_P0A10S8_1.csv",
+      "rows": 2607,
+      "duration_s": 521.2099997997284,
+      "total_wh": 32.014594479998244,
+      "windows": 50,
+      "metrics": {
+        "pooled": {
+          "mae_wh": 0.056424844799335974,
+          "rmse_wh": 0.06626295253951915,
+          "bias_wh": -0.05562882840409244,
+          "underprediction_fraction": 0.96
+        },
+        "instantaneous": {
+          "mae_wh": 0.07167429864705299,
+          "rmse_wh": 0.11739401577188462,
+          "bias_wh": -0.016741407262543754,
+          "underprediction_fraction": 0.6
+        },
+        "trailing": {
+          "mae_wh": 0.060159443761204294,
+          "rmse_wh": 0.09794331989773843,
+          "bias_wh": -0.01221156915995039,
+          "underprediction_fraction": 0.48
+        }
+      }
+    },
+    {
+      "altitude_setting": 20,
+      "speed_setting": 2,
+      "blob": "bed91fc310be46d7138fcaa8897405b57ec63746",
+      "split": "evaluation",
+      "path": "FAFS/FAFS/UavY_P0A20S2_1.csv",
+      "rows": 3284,
+      "duration_s": 657.1900000572205,
+      "total_wh": 40.36126218624495,
+      "windows": 64,
+      "metrics": {
+        "pooled": {
+          "mae_wh": 0.06994647873609365,
+          "rmse_wh": 0.09648677959962675,
+          "bias_wh": -0.05291438250031816,
+          "underprediction_fraction": 0.984375
+        },
+        "instantaneous": {
+          "mae_wh": 0.017580185192417743,
+          "rmse_wh": 0.04656191982276394,
+          "bias_wh": -0.006628294194331694,
+          "underprediction_fraction": 0.484375
+        },
+        "trailing": {
+          "mae_wh": 0.02409105995373562,
+          "rmse_wh": 0.09267759130644551,
+          "bias_wh": -0.010099934251274409,
+          "underprediction_fraction": 0.59375
+        }
+      }
+    },
+    {
+      "altitude_setting": 20,
+      "speed_setting": 4,
+      "blob": "717c53a6e48ca9e08c1469c3ea3698fa06b6a91d",
+      "split": "evaluation",
+      "path": "FAFS/FAFS/UavY_P0A20S4_1.csv",
+      "rows": 2763,
+      "duration_s": 560.4199998378754,
+      "total_wh": 36.125364445914755,
+      "windows": 54,
+      "metrics": {
+        "pooled": {
+          "mae_wh": 0.08509130884715373,
+          "rmse_wh": 0.09322680472319407,
+          "bias_wh": -0.08490410374020388,
+          "underprediction_fraction": 0.9814814814814815
+        },
+        "instantaneous": {
+          "mae_wh": 0.048555041415357846,
+          "rmse_wh": 0.10095678473253379,
+          "bias_wh": 0.003106674241773431,
+          "underprediction_fraction": 0.48148148148148145
+        },
+        "trailing": {
+          "mae_wh": 0.04404421899857432,
+          "rmse_wh": 0.09213003598404222,
+          "bias_wh": -0.012539323506040503,
+          "underprediction_fraction": 0.5185185185185185
+        }
+      }
+    },
+    {
+      "altitude_setting": 20,
+      "speed_setting": 6,
+      "blob": "43f6714041333896aa1270d5296bcbe0923994d1",
+      "split": "evaluation",
+      "path": "FAFS/FAFS/UavY_P0A20S6_1.csv",
+      "rows": 2838,
+      "duration_s": 570.9900000095367,
+      "total_wh": 35.26792189845214,
+      "windows": 55,
+      "metrics": {
+        "pooled": {
+          "mae_wh": 0.05873483881907235,
+          "rmse_wh": 0.06870363309237405,
+          "bias_wh": -0.05873483881907235,
+          "underprediction_fraction": 1
+        },
+        "instantaneous": {
+          "mae_wh": 0.054713620724759916,
+          "rmse_wh": 0.1025926447055208,
+          "bias_wh": -0.015251247944710557,
+          "underprediction_fraction": 0.509090909090909
+        },
+        "trailing": {
+          "mae_wh": 0.06193074456890315,
+          "rmse_wh": 0.09788578023201432,
+          "bias_wh": -0.01191299178078195,
+          "underprediction_fraction": 0.509090909090909
+        }
+      }
+    },
+    {
+      "altitude_setting": 20,
+      "speed_setting": 8,
+      "blob": "64fd48730eea0810aae374dcc468a0cc764f5998",
+      "split": "evaluation",
+      "path": "FAFS/FAFS/UavY_P0A20S8_1.csv",
+      "rows": 2551,
+      "duration_s": 510.2000000476837,
+      "total_wh": 29.556550216879817,
+      "windows": 49,
+      "metrics": {
+        "pooled": {
+          "mae_wh": 0.07699099134951833,
+          "rmse_wh": 0.13227454470609615,
+          "bias_wh": -0.02792885715206047,
+          "underprediction_fraction": 0.9387755102040817
+        },
+        "instantaneous": {
+          "mae_wh": 0.07503559548627825,
+          "rmse_wh": 0.13383678398956025,
+          "bias_wh": -0.015301108556204162,
+          "underprediction_fraction": 0.5306122448979592
+        },
+        "trailing": {
+          "mae_wh": 0.08452820678728099,
+          "rmse_wh": 0.13525118424414573,
+          "bias_wh": -0.00003212497083539692,
+          "underprediction_fraction": 0.5102040816326531
+        }
+      }
+    }
+  ],
+  "evaluation_micro": {
+    "windows": 272,
+    "metrics": {
+      "pooled": {
+        "mae_wh": 0.06946956716175913,
+        "rmse_wh": 0.09396549880908397,
+        "bias_wh": -0.056440123667999754,
+        "underprediction_fraction": 0.9742647058823529
+      },
+      "instantaneous": {
+        "mae_wh": 0.05153239830803732,
+        "rmse_wh": 0.10208837707571186,
+        "bias_wh": -0.009860638745300503,
+        "underprediction_fraction": 0.5183823529411765
+      },
+      "trailing": {
+        "mae_wh": 0.05322154755473807,
+        "rmse_wh": 0.10345215989749032,
+        "bias_wh": -0.009525317613673567,
+        "underprediction_fraction": 0.5257352941176471
+      }
+    }
+  },
+  "limitations": [
+    "Known source prepared files; upstream preprocessing causality not audited",
+    "One UAV, selected settings; prior analysis examined one evaluation flight",
+    "Nonoverlapping windows within each flight remain statistically dependent",
+    "Instantaneous and trailing power are point forecasts, not calibrated risk or battery-state estimates",
+    "Raw data not retained or redistributed; source blob IDs verified against API metadata, not locally computed",
+    "No physical or simulation recovery claim"
+  ]
+}
