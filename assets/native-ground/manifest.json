@@ -1,0 +1,23 @@
+{
+  "scope": "Unmodified native simulator desktop files from verified run; visual inspection not performed by this archiving job.",
+  "run_id": 49490416145,
+  "artifact_id": 16854724868,
+  "source_archive_sha256": "ed8db776d62be3d7b4a476e11de425ad7c2a48bdf18467beae5a334175a14659",
+  "integration_revision": "ec1ca6a173e8cf422b7b7ebef138479ebac4ed6a",
+  "upstream_revision": "98ecceb7e2e72efe610da8972817dbfbe854e49d",
+  "files": {
+    "mission_poster.png": {
+      "bytes": 188107,
+      "sha256": "b059d2c5f02b400a45237aa7837a4fd7ce97c672c86a0c21a59db400ceabebbd"
+    },
+    "mission.mp4": {
+      "bytes": 5009152,
+      "sha256": "c2e5bddd7295eebfafea8141386affb0c71bbf44b6b944da8eb3a0e2f9310497"
+    }
+  },
+  "poster_dimensions": [
+    1600,
+    900
+  ],
+  "video_duration_s": 89.5
+}
