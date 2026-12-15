@@ -21,7 +21,7 @@ jobs:
     steps:
       - run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap ros-jazzy-nav-msgs
+          apt-get install -y --no-install-recommends git ca-certificates ros-jazzy-rosbag2 ros-jazzy-rosbag2-py ros-jazzy-rosbag2-storage-mcap ros-jazzy-nav-msgs ros-jazzy-rclpy ros-jazzy-rosidl-runtime-py
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
