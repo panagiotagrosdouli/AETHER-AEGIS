@@ -1,69 +1,206 @@
-# AETHER–AEGIS
+<div align="center">
 
-**Uncertainty-aware autonomous robotics · Research integration framework**
+<img src="assets/aether-aegis-hero.svg" alt="AETHER–AEGIS research identity" width="100%">
 
+**Unified uncertainty-aware autonomous robotics research**
+
+[![Native ground evidence](https://img.shields.io/badge/Native%20ground%20mission-verified-198f80)](docs/NATIVE_GROUND_EVIDENCE.md)
+[![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-314a67)](docs/NATIVE_SIMULATION.md)
+[![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic-4a6b80)](docs/NATIVE_SIMULATION.md)
+[![PX4](https://img.shields.io/badge/PX4-SITL%20experimental-63738c)](docs/NATIVE_AERIAL_SIMULATION.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)
-[![Scope](https://img.shields.io/badge/Scope-native%20simulation%20research-blue)](docs/ARCHITECTURE.md)
 
-A modular research workspace for connecting state-estimation health, environmental belief, motion planning and mission energy assessment. The underlying scientific question is whether joint uncertainty-conditioned decisions improve autonomy under degraded sensing and resource constraints.
+[Research vision](#research-vision) · [Native demonstrations](#native-demonstrations) · [Evidence](#scientific-evidence) · [Architecture](#architecture) · [Datasets](#datasets) · [Reproduce](#reproduce) · [Roadmap](#research-roadmap)
 
-## Native simulation evidence
+</div>
 
-**Verified ground-robot mission:** [ROS 2 Jazzy / Gazebo / SLAM Toolbox / Nav2 / VIO / RViz2 run 49490416145](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145). Goal error 0.115 m, sampled dynamic clearance 0.111 m, 244 accepted visual updates. The central recorded-bag audit passed. See the [evidence report](docs/NATIVE_GROUND_EVIDENCE.md) and [machine-readable audit](evidence/native_ground_49490416145.json) for the wheel-odometry comparison and limitations.
+---
 
-The original recording (MCAP, actual desktop video, logs) is available in the [workflow artifact](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) until its configured expiry on 22 December 2026. A separate [native PX4 / concurrent RTAB-Map experiment](docs/NATIVE_AERIAL_SIMULATION.md) has not yet been verified. New map replay and controlled dropout experiments are in progress, not validated.
+## Research vision
 
-## Phase 1 — executable offline foundation
+**AETHER–AEGIS investigates whether autonomous robots can make more reliable decisions by propagating uncertainty from sensing and localization through mapping, prediction, planning and mission energy assessment.**
+
+The project connects independently developed research modules through explicit, versioned interfaces. The long-term program encompasses aerial and ground robots, active perception, event-driven sensing, adaptive learning and collaborative mapping. It is an experimental research framework, not a certified autonomy product.
+
+**Research lead:** Panagiota Grosdouli · [Master specification](MASTER_SPECIFICATION.md) · [Research task graph](research/tasks.json)
+
+## Native demonstrations
+
+### 01 / Ground robot — dynamic obstacle crossing
+
+<img src="assets/native-ground-metrics.svg" alt="Verified ground mission metrics from the recorded native audit" width="100%">
+
+A real **native software simulation** ran in ROS 2 Jazzy and Gazebo, using stereo images and IMU for AEGIS-VIO, LiDAR with SLAM Toolbox, and Nav2 for navigation. RViz2 and Gazebo were recorded during the same experiment. The upstream mission and central bag-based audit both passed.
+
+| Native experiment | Evidence |
+| --- | --- |
+| Dynamic crossing, VIO-only navigation odometry | [Successful run 49490416145](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145) |
+| Actual desktop MP4, MCAP bag, logs and reports | [Original artifact ZIP (19.5 MB)](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490416145/artifacts/16854724868) |
+| Permanent aggregate record | [Native audit JSON](evidence/native_ground_49490416145.json) |
+| Methodology and limitations | [Evidence report](docs/NATIVE_GROUND_EVIDENCE.md) |
+| Controlled visual interruption | [Recovery experiment](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491689719) — see live conclusion |
+| Central planner on recorded SLAM maps | [Replay retry](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49491984148) — see live conclusion |
+
+> The original artifact has a configured expiry of **22 December 2026**. Download it before expiry. The actual recording is in the ZIP, not the conceptual banner or metric graphic above. The video stream was checked by the workflow, but no independent visual review is claimed.
+
+### 02 / Aerial robot — native PX4 + concurrent RGB-D SLAM
+
+The aerial workflow builds PX4 SITL, matching ROS messages and DDS, an ideal registered RGB-D camera, Gazebo and RTAB-Map. The required evidence includes an ordered outbound leg, a risk-triggered direct return, native AUTO_RTL, near-home disarm and SLAM messages received during airborne operation.
+
+[**Native PX4 workflow**](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions/runs/49490779722) · [Aerial validation gates](docs/NATIVE_AERIAL_SIMULATION.md)
+
+**Validation pending:** this workflow is not evidence of successful return or SLAM-guided flight until its recorded results are evaluated. The central 3D planner does not yet command the aircraft.
+
+## Scientific evidence
+
+Results below deliberately separate native simulation, measured offline data and abstract simulation.
+
+### Native ground-robot metrics
+
+| Metric | Recorded value |
+| --- | ---: |
+| Goal error | 0.114889 m |
+| Minimum sampled moving-obstacle clearance | 0.111380 m |
+| Absolute navigation odometry RMSE (no fitted alignment) | 0.264369 m |
+| Paired displacement RMSE — VIO | 0.264507 m |
+| Paired displacement RMSE — wheel comparator | 0.195247 m |
+| Accepted visual updates during mission | 244 |
+| LiDAR scan messages in bag | 613 |
+| IMU messages in bag | 6,160 |
+| Stereo frames in bag | 616 per camera |
+| Map messages in bag | 79 |
+| Matched reference path length | 5.073107 m |
+
+Wheel odometry had lower paired displacement RMSE in this recording; it was an offline comparator, not the navigation source. One run cannot establish statistical superiority, calibrated uncertainty or physical safety.
+
+### Measured UAV energy — AMOVFLY
+
+Four prepared flight recordings from a pinned source revision, 11,682 voltage/current samples. A constant-power baseline was fit on three flights and evaluated on one different speed setting.
+
+| Quantity | Value |
+| --- | ---: |
+| Predicted energy | 29.758 Wh |
+| Integrated measured energy | 32.015 Wh |
+| Absolute error | 2.257 Wh |
+| Signed relative error | −7.05% |
+
+This is retrospective estimation using observed full-flight duration, not online return feasibility. [Measured-data report](docs/AMOVFLY_ENERGY_PILOT.md) · [Source manifest and results](evidence/amovfly_energy_pilot.json)
+
+### Synthetic planning and supervision
+
+| Experiment | Baseline | Guarded |
+| --- | --- | --- |
+| 2D grid, 60 trials total (4 policies) | 6 complete, 6 exhausted, 3 not dispatched | Joint: 6 complete, 6 recovered, 3 not dispatched |
+| 3D grid, 18 trials total (2 policies) | 3 complete, 6 exhausted | 3 complete, 6 recovered |
+
+Both experiments use idealized grid geometry and synthetic energy costs. Recovery is not mission completion; these are not physical robot or native simulation results.
+
+[2D evidence](evidence/offline_summary.json) · [3D evidence](evidence/voxel_summary.json) · [3D protocol](docs/VOXEL_EXPERIMENT.md)
+
+## Architecture
+
+The full architecture below is the research target. The current native ground mission uses the upstream VIO, SLAM Toolbox and Nav2 pipeline. Central planning on recorded map messages is an offline integration increment, not a live replacement.
 
 ```mermaid
-flowchart LR
-    A[Simulated pose and covariance] --> D[Validated snapshot]
-    B[Observed free and occupied grid] --> D
-    C[Energy telemetry and cost estimate] --> D
-    D --> E[Known-free path search]
-    E --> F[Policy ablation supervisor]
-    F --> G[Abstract grid environment]
-    G --> D
-    G --> H[Trial traces and provenance]
+flowchart TD
+    S["Stereo · IMU · LiDAR · RGB-D · Events"] --> E["State estimation and health"]
+    S --> M["Geometric and semantic world belief"]
+    E --> M
+    M --> P["Dynamic prediction"]
+    E --> B["Joint belief and assessment contracts"]
+    M --> B
+    P --> B
+    T["Battery · energy · weather"] --> B
+    B --> A["AETHER planning and active exploration"]
+    A --> R["Mission assessment and independent supervision"]
+    R --> N["Native simulation: UAV / ground robot"]
+    N --> S
+    N --> V["Recorded evidence and research evaluation"]
 ```
 
-This increment implements a 2D discrete grid model, not an actual UAV, VIO estimator, SLAM system or flight controller. Pose uncertainty and sensor health are injected diagnostic inputs. Unknown cells are blocked. A deterministic path search and four supervisor policies are evaluated on matched exogenous schedules. No calibration or physical safety claim is made.
+| Research layer | Implementation status |
+| --- | --- |
+| State estimation and health | Native upstream baseline reproduced; calibration research continues |
+| SLAM and mapping | Native planar SLAM; experimental central 3D log-odds voxel belief |
+| Motion planning | Tested discrete planners; recorded-map replay experimental |
+| Energy intelligence | Measured-data pilot; synthetic supervisor ablations |
+| Common uncertainty interface | Versioned metadata and replay; not full joint distribution |
+| Native simulation | Ground dynamic run passed; aerial and recovery outcomes tracked in Actions |
+| Event cameras / SNN / adaptive learning | Research extensions, not yet integrated |
+| Multi-robot autonomy / control center | Planned research milestones |
+
+[Assessment contracts](docs/ASSESSMENT_REPLAY.md) · [Probabilistic voxel mapping](docs/PROBABILISTIC_VOXEL.md) · [Native architecture](docs/NATIVE_SIMULATION.md)
+
+## Datasets
+
+The registry tracks candidate datasets and acquisition requirements. Only documented acquired/read recordings count as data evidence.
+
+| Dataset family | Research use |
+| --- | --- |
+| EuRoC, TUM-VI, NTU VIRAL, UZH-FPV | VIO and localization |
+| Redwood RGB-D, TUM RGB-D | Mapping and point clouds |
+| AMOVFLY, CMU DJI Matrice 100 | Measured energy and flight telemetry |
+| MVSEC, DSEC | Event-based vision |
+| CamVid, Cityscapes, BDD100K | Semantic perception |
+| IMPTC, DLR Urban Traffic | Motion forecasting |
+| MR.CLAM, SCITOS G5 | Ground robotics |
+| Native Gazebo / ROS bags | Synchronized simulated sensor evidence |
+
+[Candidate registry](datasets/registry/candidates.json) · [Data acquisition and integrity protocol](docs/DATASET_PROTOCOL.md). Raw restricted datasets and private research material are not redistributed.
 
 ## Reproduce
 
-Python 3.10+; no third-party runtime dependencies. From the repository root on Linux/macOS:
+### Offline research
+
+Python 3.10+, no third-party runtime dependencies for the core grid models.
 
 ```bash
+git clone https://github.com/panagiotagrosdouli/AETHER-AEGIS.git
+cd AETHER-AEGIS
 PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m aether_aegis.experiment --seeds 7 11 23 --output results/offline
+PYTHONPATH=src python -m aether_aegis.voxel_experiment --output results/voxel.json
+python scripts/research_queue.py
 ```
 
-Alternatively, install with `python -m pip install -e .` and omit `PYTHONPATH=src`.
+### Native ROS 2 simulation
 
-The CLI writes `report.json` (including per-tick traces and truth hashes) and `trials.csv` (one row per scenario/seed/policy). Outcomes distinguish mission completion, early recovery, not dispatched, energy exhaustion and timeout. Recovery is not mission completion.
+Use the repository's [Actions workflows](https://github.com/panagiotagrosdouli/AETHER-AEGIS/actions) or compatible Ubuntu 24.04 / ROS 2 Jazzy environments. The workflows pin upstream revisions, retain failure artifacts and check recorded outputs rather than merely launching simulator processes.
 
-## Research design
+- [Ground robot workflow](.github/workflows/native-ros2-slam.yml): dynamic crossing or controlled visual dropout.
+- [PX4 aerial workflow](.github/workflows/native-px4-slam.yml): native return and concurrent SLAM.
+- [Recorded SLAM replay](.github/workflows/native-map-replay.yml): consumes the original MCAP artifact; [initial dependency failure](docs/SLAM_REPLAY_DIAGNOSTICS.md) retained.
 
-- **State:** cell, explicit clock and frame, 2D covariance, diagnostic health score.
-- **Planning:** known-free four-neighbour shortest paths; optional uncertainty-derived clearance proxy.
-- **Energy:** explicit Wh and Wh/step estimates; a model margin, not a probabilistic guarantee.
-- **Policies:** baseline, pose-only, energy-only and joint; return decisions are latched.
-- **Evaluation:** five synthetic scenarios and three default seeds; disturbances generated before policy evaluation.
+## Repository map
 
-The default scenarios are nominal, wind-cost increase, pose dropout, combined stress and an unknown goal cell. This is a deliberately small integration harness, not a representative flight benchmark. No causal generalization or policy superiority is established.
-
-## Repository structure
-
-| Path | Purpose |
+| Location | Role |
 | --- | --- |
-| `src/aether_aegis/contracts.py` | Typed snapshot and validation |
-| `src/aether_aegis/planning.py` | Known-free grid planner |
-| `src/aether_aegis/supervisor.py` | Offline policy variants |
-| `src/aether_aegis/experiment.py` | Deterministic paired experiment and exports |
-| `tests/` | Unit and reproducibility tests |
-| `docs/ARCHITECTURE.md` | Scope, assumptions and integration gates |
-| `docs/ROADMAP.md` | Research milestones |
+| [src/aether_aegis/](src/aether_aegis/) | Contracts, planning, supervision and experiments |
+| [scripts/](scripts/) | Dataset verification, native audits, SLAM replay |
+| [tests/](tests/) | Unit tests and synthetic evidence-gate fixtures |
+| [evidence/](evidence/) | Versioned aggregate results and provenance |
+| [datasets/](datasets/) | Candidate dataset inventory |
+| [research/](research/) | Dependency-ordered implementation tasks |
+| [docs/](docs/) | Scientific protocols, design and limitations |
+| [AGENTS.md](AGENTS.md) | Cloud agent collaboration and evidence requirements |
 
-## Research boundaries
+## Research roadmap
 
-The repository now orchestrates a verified upstream ground-robot native baseline. Its central planner has not yet controlled a native robot, and aerial joint autonomy and full 3D SLAM integration remain unvalidated. Real hardware is outside scope. All future interfaces require independent verification of timestamps, frames, units, provenance and scientific validity. Do not use this package to command physical robots. No license grant is asserted until the repository owner selects one.
+1. Reproduce native ground and aerial baseline missions, including failures.
+2. Connect recorded estimator, mapping and energy assessments through validated interfaces.
+3. Evaluate central footprint-aware planning and calibrated uncertainty in native simulation.
+4. Execute matched multi-seed ablations, dynamic prediction and active perception.
+5. Add event-driven sensing, adaptive and collaborative autonomy only after independent validation.
+6. Build a recorded-data research control center and reproducible publication artifacts.
+
+[Detailed roadmap](docs/ROADMAP.md) · [Full research specification](MASTER_SPECIFICATION.md)
+
+## Scientific integrity and research boundaries
+
+No fictional telemetry, fabricated experimental footage, unmeasured hardware energy or unsupported safety claims. Distinguish real measurements, native simulated sensor streams, synthetic fixtures and planned work. This software must not command physical robots. No license grant is asserted until the owner selects one.
+
+<div align="center">
+
+**AETHER–AEGIS** · Autonomous systems under uncertainty
+
+</div>
