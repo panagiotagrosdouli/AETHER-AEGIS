@@ -6,6 +6,7 @@ on:
       - 'benchmarks/lidar_icp/**'
       - 'scripts/audit_ground_rpe.py'
       - 'evidence/native_occupancy_replay_49524496199.json'
+      - 'evidence/native_clearance_replay_49524496199.json'
       - '.github/workflows/native-occupancy-replay.yml'
   workflow_dispatch:
 permissions:
@@ -55,6 +56,27 @@ jobs:
                   assert a==e, (a,e)
           check(a,e)
           print('Pinned native occupancy grid benchmark reproduced')
+          PY
+      - name: Reproduce conservative cell-center clearance sweep
+        run: |
+          python benchmarks/occupancy_replay/clearance_replay.py "${RUNNER_TEMP}/ground.zip" results/occupancy/grids --output results/occupancy/masks > results/occupancy/clearance.json
+          python - <<'PY'
+          import json, math
+          a=json.load(open('results/occupancy/clearance.json'))
+          e=json.load(open('evidence/native_clearance_replay_49524496199.json'))
+          def check(a,e):
+              if isinstance(e,float):
+                  assert math.isclose(a,e,rel_tol=1e-10,abs_tol=1e-12), (a,e)
+              elif isinstance(e,dict):
+                  assert a.keys()==e.keys()
+                  for k in e: check(a[k],e[k])
+              elif isinstance(e,list):
+                  assert len(a)==len(e)
+                  for x,y in zip(a,e): check(x,y)
+              else:
+                  assert a==e, (a,e)
+          check(a,e)
+          print('Pinned clearance masks and metrics reproduced')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
