@@ -1,0 +1,48 @@
+{
+  "scope": "Recorded SITL diagnostic, no physical battery measurement",
+  "px4_revision": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+  "ulog_sha256": "3e0230bcc2236333571f8556b71f8487df6c2c469b76242c78ff0fcaf5233d8b",
+  "source_reference": "https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/msg/versioned/BatteryStatus.msg",
+  "simulator_reference": "https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/simulation/battery_simulator/BatterySimulator.cpp",
+  "topic_spans": {
+    "battery_status:0": {
+      "count": 38,
+      "first_s": 4.108,
+      "last_s": 11.288
+    },
+    "vehicle_land_detected:0": {
+      "count": 43,
+      "first_s": 3.932,
+      "last_s": 16.976
+    },
+    "vehicle_local_position:0": {
+      "count": 1639,
+      "first_s": 4.108,
+      "last_s": 17.972
+    },
+    "vehicle_status:0": {
+      "count": 38,
+      "first_s": 3.628,
+      "last_s": 17.48
+    }
+  },
+  "battery_invalid_minus_one_count": 38,
+  "battery_invalid_current_count": 38,
+  "battery_valid_current_count": 0,
+  "voltage_valid_count": 38,
+  "voltage_range_v": [
+    16.19976043701172,
+    16.200000762939453
+  ],
+  "other_topics_recorded_after_last_battery_s": {
+    "vehicle_land_detected:0": 5.687999999999999,
+    "vehicle_local_position:0": 6.684000000000001,
+    "vehicle_status:0": 6.192
+  },
+  "measured_energy_available": false,
+  "limitations": [
+    "The -1 A sentinel denotes unavailable current, not measured charging or discharge.",
+    "A missing ULog record does not prove a missing uORB publication; logger selection and loss remain possible.",
+    "No cross-clock latency inference; no modification to PX4, DDS or safety thresholds."
+  ]
+}
