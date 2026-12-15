@@ -1,0 +1,33 @@
+{
+  "scope": "Single-frame sparse 3D ray occupancy, camera optical frame; no pose estimation or multi-frame fusion.",
+  "mode": "tum",
+  "resolution_m": 0.05,
+  "results": {
+    "tum-optical.ply": {
+      "cloud_sha256": "d51a82a542946b6750fbd7eb1b4abc38f0c48f5ea6a2dc5648d4bb2ac1663dcf",
+      "points": 15493,
+      "free_voxels": 58450,
+      "occupied_voxels": 4449,
+      "hit_free_conflicts": 2853,
+      "bounding_box_unknown_voxels": 3474019,
+      "min_index": [
+        -110,
+        -79,
+        0
+      ],
+      "max_index": [
+        82,
+        18,
+        186
+      ],
+      "voxel_file": "tum-optical-voxels.npy",
+      "voxel_sha256": "968e026d025d6ef620883a9d4aa7be1630710fd900fc2eee8f182726b95a0202"
+    }
+  },
+  "limitations": [
+    "One hit/free update per voxel per frame, heuristic .7/.3 occupancy scores, not calibrated probabilities.",
+    "No observation behind endpoints; absent voxels are unknown. Unknown count refers only to the observed voxel bounding box.",
+    "Only archived downsampled point clouds; no invalid or max-range ray inference, no extrinsic transform, dynamic modeling or independent map reference.",
+    "Native inputs are simulated failed-flight snapshots; TUM input is a physical single-image sample with nominal intrinsics. No SLAM accuracy or navigation safety claim."
+  ]
+}
