@@ -1,0 +1,59 @@
+name: Reproduce SCITOS physical sensor pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/scitos_movement_pilot.cjs'
+      - 'evidence/scitos_movement_pilot_20261215.json'
+      - '.github/workflows/scitos-data-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mirrored-data-reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate code and numerical fixtures
+        run: |
+          node --check scripts/scitos_movement_pilot.cjs
+          node scripts/scitos_movement_pilot.cjs --self-test
+      - name: Retrieve exact pinned mirror (not primary-source acquisition)
+        run: |
+          mkdir -p "${RUNNER_TEMP}/scitos"
+          for n in 2 4 24; do
+            curl --fail --location --retry 2 --max-time 60 "https://raw.githubusercontent.com/bugsNburgers/wall-following-robot/1ad407a644c3e8c2ad247342c0cbf7c9c5bc4478/data/sensor_readings_${n}.csv" -o "${RUNNER_TEMP}/scitos/${n}.csv"
+          done
+      - name: Run pinned physical sensor benchmark and compare observed results
+        run: |
+          mkdir -p results/scitos
+          node scripts/scitos_movement_pilot.cjs "${RUNNER_TEMP}/scitos/2.csv" "${RUNNER_TEMP}/scitos/4.csv" "${RUNNER_TEMP}/scitos/24.csv" > results/scitos/reproduction.json
+          python3 - <<'PY'
+          import json, math
+          expected = json.load(open('evidence/scitos_movement_pilot_20261215.json'))
+          actual = json.load(open('results/scitos/reproduction.json'))
+          assert actual['fixture_checks_passed'] == expected['fixture_checks_passed']
+          assert len(actual['records']) == len(expected['records']) == 3
+          for a, e in zip(actual['records'], expected['records']):
+              for key in ('features', 'sha256', 'train_n', 'validation_n', 'test_n'):
+                  assert a[key] == e[key], key
+              for split in ('validation', 'test'):
+                  assert a[split].keys() == e[split].keys()
+                  for model in a[split]:
+                      assert a[split][model]['confusion_matrix'] == e[split][model]['confusion_matrix']
+                      for metric in ('accuracy', 'macro_f1'):
+                          assert math.isclose(a[split][model][metric], e[split][model][metric], abs_tol=1e-12)
+          print('Pinned mirrored-data benchmark reproduced')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scitos-reproduction-${{ github.run_id }}
+          path: results/scitos/reproduction.json
+          if-no-files-found: warn
+          retention-days: 7

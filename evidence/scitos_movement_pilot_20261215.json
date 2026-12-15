@@ -1,0 +1,754 @@
+{
+  "scope": "Exploratory offline classification from publicly mirrored physical SCITOS G5 ultrasound recordings, not SLAM or robot control.",
+  "official": {
+    "url": "https://archive.ics.uci.edu/dataset/194/wall+following+robot+navigation+data",
+    "doi": "10.24432/C57C8W",
+    "license": "CC BY 4.0",
+    "citation": "Freire, A., Veloso, M., & Barreto, G. (2009). Wall-Following Robot Navigation Data. UCI Machine Learning Repository."
+  },
+  "mirror": {
+    "repository": "bugsNburgers/wall-following-robot",
+    "revision": "1ad407a644c3e8c2ad247342c0cbf7c9c5bc4478",
+    "official_byte_equivalence": "unverified: official download unavailable"
+  },
+  "class_order": [
+    "Move-Forward",
+    "Slight-Right-Turn",
+    "Sharp-Right-Turn",
+    "Slight-Left-Turn"
+  ],
+  "class_counts": [
+    2205,
+    826,
+    2097,
+    328
+  ],
+  "fixture_checks_passed": 6,
+  "label_mismatches": 0,
+  "two_vs_four_projection_mismatches": 0,
+  "documented_arc_center_assumption_mismatch_counts": [
+    5450,
+    2379,
+    0,
+    5450
+  ],
+  "records": [
+    {
+      "path": "data/sensor_readings_2.csv",
+      "bytes": 150229,
+      "sha256": "901f0027c108917e47ee4e67beda95d6e81b598646c05383816db6905915983d",
+      "git_blob_sha1": "6cf19ba87fa54b86a092cc94ae807f2cf7530a84",
+      "rows": 5456,
+      "features": 2,
+      "train_n": 3273,
+      "validation_n": 1091,
+      "test_n": 1092,
+      "validation": {
+        "majority": {
+          "n": 1091,
+          "accuracy": 0.45187901008249315,
+          "macro_f1": 0.15561868686868688,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              493,
+              0,
+              0,
+              0
+            ],
+            [
+              114,
+              0,
+              0,
+              0
+            ],
+            [
+              446,
+              0,
+              0,
+              0
+            ],
+            [
+              38,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1091,
+          "accuracy": 0.7396883593033914,
+          "macro_f1": 0.7498952696231125,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              226,
+              133,
+              134,
+              0
+            ],
+            [
+              0,
+              102,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              445,
+              1
+            ],
+            [
+              1,
+              0,
+              3,
+              34
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1091,
+          "accuracy": 0.7864344637946837,
+          "macro_f1": 0.6331484562517412,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              381,
+              0,
+              112,
+              0
+            ],
+            [
+              93,
+              9,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              446,
+              0
+            ],
+            [
+              13,
+              0,
+              3,
+              22
+            ]
+          ]
+        }
+      },
+      "test": {
+        "majority": {
+          "n": 1092,
+          "accuracy": 0.39285714285714285,
+          "macro_f1": 0.14102564102564102,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              429,
+              0,
+              0,
+              0
+            ],
+            [
+              148,
+              0,
+              0,
+              0
+            ],
+            [
+              408,
+              0,
+              0,
+              0
+            ],
+            [
+              107,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1092,
+          "accuracy": 0.7271062271062271,
+          "macro_f1": 0.7293652020381453,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              177,
+              113,
+              139,
+              0
+            ],
+            [
+              0,
+              135,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              394,
+              14
+            ],
+            [
+              4,
+              0,
+              15,
+              88
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1092,
+          "accuracy": 0.7252747252747253,
+          "macro_f1": 0.6048391080057947,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              309,
+              0,
+              120,
+              0
+            ],
+            [
+              138,
+              5,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              395,
+              13
+            ],
+            [
+              11,
+              0,
+              13,
+              83
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/sensor_readings_4.csv",
+      "bytes": 215702,
+      "sha256": "1160f2fe37393298a359e82fdc3375601ef3022281f7bb2205ff7d27671c7b22",
+      "git_blob_sha1": "7241b698dc48b0d61ad3f41e6fd19ec19d109ef1",
+      "rows": 5456,
+      "features": 4,
+      "train_n": 3273,
+      "validation_n": 1091,
+      "test_n": 1092,
+      "validation": {
+        "majority": {
+          "n": 1091,
+          "accuracy": 0.45187901008249315,
+          "macro_f1": 0.15561868686868688,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              493,
+              0,
+              0,
+              0
+            ],
+            [
+              114,
+              0,
+              0,
+              0
+            ],
+            [
+              446,
+              0,
+              0,
+              0
+            ],
+            [
+              38,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1091,
+          "accuracy": 0.7415215398716773,
+          "macro_f1": 0.7106008826259733,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              242,
+              129,
+              117,
+              5
+            ],
+            [
+              0,
+              102,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              431,
+              15
+            ],
+            [
+              0,
+              0,
+              4,
+              34
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1091,
+          "accuracy": 0.7928505957836847,
+          "macro_f1": 0.6646138897078016,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              380,
+              0,
+              111,
+              2
+            ],
+            [
+              91,
+              11,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              446,
+              0
+            ],
+            [
+              7,
+              0,
+              3,
+              28
+            ]
+          ]
+        }
+      },
+      "test": {
+        "majority": {
+          "n": 1092,
+          "accuracy": 0.39285714285714285,
+          "macro_f1": 0.14102564102564102,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              429,
+              0,
+              0,
+              0
+            ],
+            [
+              148,
+              0,
+              0,
+              0
+            ],
+            [
+              408,
+              0,
+              0,
+              0
+            ],
+            [
+              107,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1092,
+          "accuracy": 0.7518315018315018,
+          "macro_f1": 0.7508242491716602,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              199,
+              109,
+              119,
+              2
+            ],
+            [
+              0,
+              145,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              386,
+              22
+            ],
+            [
+              0,
+              0,
+              16,
+              91
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1092,
+          "accuracy": 0.7225274725274725,
+          "macro_f1": 0.5974928713469989,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              311,
+              0,
+              118,
+              0
+            ],
+            [
+              137,
+              5,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              395,
+              13
+            ],
+            [
+              14,
+              0,
+              15,
+              78
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/sensor_readings_24.csv",
+      "bytes": 870422,
+      "sha256": "1108cbbcac9c119519a3c493358d3084bc619b5aaa688212aa75a777aa7bd5fd",
+      "git_blob_sha1": "fa9908221b54b41afaace0e26dc124197df5b722",
+      "rows": 5456,
+      "features": 24,
+      "train_n": 3273,
+      "validation_n": 1091,
+      "test_n": 1092,
+      "validation": {
+        "majority": {
+          "n": 1091,
+          "accuracy": 0.45187901008249315,
+          "macro_f1": 0.15561868686868688,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              493,
+              0,
+              0,
+              0
+            ],
+            [
+              114,
+              0,
+              0,
+              0
+            ],
+            [
+              446,
+              0,
+              0,
+              0
+            ],
+            [
+              38,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1091,
+          "accuracy": 0.538038496791934,
+          "macro_f1": 0.49849185634819543,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              227,
+              110,
+              107,
+              49
+            ],
+            [
+              22,
+              78,
+              7,
+              7
+            ],
+            [
+              62,
+              95,
+              244,
+              45
+            ],
+            [
+              0,
+              0,
+              0,
+              38
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1091,
+          "accuracy": 0.6911090742438131,
+          "macro_f1": 0.5727403303884595,
+          "class_support": [
+            493,
+            114,
+            446,
+            38
+          ],
+          "confusion_matrix": [
+            [
+              315,
+              37,
+              139,
+              2
+            ],
+            [
+              26,
+              48,
+              40,
+              0
+            ],
+            [
+              45,
+              20,
+              381,
+              0
+            ],
+            [
+              13,
+              0,
+              15,
+              10
+            ]
+          ]
+        }
+      },
+      "test": {
+        "majority": {
+          "n": 1092,
+          "accuracy": 0.39285714285714285,
+          "macro_f1": 0.14102564102564102,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              429,
+              0,
+              0,
+              0
+            ],
+            [
+              148,
+              0,
+              0,
+              0
+            ],
+            [
+              408,
+              0,
+              0,
+              0
+            ],
+            [
+              107,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "nearest_centroid": {
+          "n": 1092,
+          "accuracy": 0.5439560439560439,
+          "macro_f1": 0.5238356922805758,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              209,
+              54,
+              92,
+              74
+            ],
+            [
+              41,
+              71,
+              5,
+              31
+            ],
+            [
+              31,
+              61,
+              207,
+              109
+            ],
+            [
+              0,
+              0,
+              0,
+              107
+            ]
+          ]
+        },
+        "linear_softmax": {
+          "n": 1092,
+          "accuracy": 0.6529304029304029,
+          "macro_f1": 0.5891290613905799,
+          "class_support": [
+            429,
+            148,
+            408,
+            107
+          ],
+          "confusion_matrix": [
+            [
+              259,
+              19,
+              144,
+              7
+            ],
+            [
+              35,
+              54,
+              56,
+              3
+            ],
+            [
+              29,
+              10,
+              355,
+              14
+            ],
+            [
+              19,
+              0,
+              43,
+              45
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No raw data redistributed; official UCI download unavailable, mirror bytes independently hashed but not compared to original archive.",
+    "Provided 2/4/24 representations share labels and the first two 4-sensor columns, but the assumed centered five-sensor arcs in documented front/left/right/back order do not reconstruct all four supplied features. Preserve supplied columns; do not silently relabel or treat sensor geometry as verified.",
+    "Fixed contiguous 60/20/20 row split, train-only standardization, no test model selection. No round boundary metadata; temporally dependent observations, not independent-round validation.",
+    "No timestamp ground truth, pose, actual executed control, collision labels or SLAM claim. Softmax 100 fixed full-batch steps, learning rate 0.2, L2 0.01; offline movement-label prediction only."
+  ]
+}
