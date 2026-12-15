@@ -1,0 +1,167 @@
+{
+  "scope": "Offline conservative cell-center clearance sweep, not a new map or navigation safety certification.",
+  "archive_sha256": "696311a8e82dff73a3dab8ffdc166e895db2bdf5d925a6c99b7d3714e4e92fbf",
+  "world_sha256": "e2bcde422e1d80e8a78f1529d677ef414ad213b726a2a36e27e56302bd5aebbe",
+  "resolution_m": 0.05,
+  "origin_xy": [
+    -2.1,
+    -2.6
+  ],
+  "shape_yx": [
+    104,
+    138
+  ],
+  "reference_inside_cells": 972,
+  "radii_m": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "maps": {
+    "/nav/odom": {
+      "grid_sha256": "639cf444fa5125e2c4deef707650faf8ef8c3ba28abbd6c56ec6a44a8a6948e6",
+      "baseline": {
+        "candidate_cells": 11574,
+        "inside_reference_cells": 563,
+        "inside_reference_fraction": 0.048643511318472436
+      },
+      "sweep": [
+        {
+          "radius_m": 0.05,
+          "candidate_cells": 10072,
+          "inside_reference_cells": 371,
+          "inside_reference_fraction": 0.036834789515488485,
+          "retained_free_fraction": 0.8702263694487645,
+          "mask_file": "nav_odom_r05cm.npy",
+          "mask_sha256": "7f55f114998c967d784752470f54d39ab581919ab2a770d4005cff3b07cbc2dc"
+        },
+        {
+          "radius_m": 0.1,
+          "candidate_cells": 9452,
+          "inside_reference_cells": 326,
+          "inside_reference_fraction": 0.03449005501481168,
+          "retained_free_fraction": 0.8166580266113703,
+          "mask_file": "nav_odom_r10cm.npy",
+          "mask_sha256": "b34bdc365b246397087cc508940bfb3a7da3f7f8b70ac7d6131f2f9193536636"
+        },
+        {
+          "radius_m": 0.2,
+          "candidate_cells": 8289,
+          "inside_reference_cells": 157,
+          "inside_reference_fraction": 0.01894076486910363,
+          "retained_free_fraction": 0.7161741835147745,
+          "mask_file": "nav_odom_r20cm.npy",
+          "mask_sha256": "b7961fa13bea6c1847da7cde45520d9b55db8dce43d7698ef76eb20256e46f0d"
+        },
+        {
+          "radius_m": 0.3,
+          "candidate_cells": 7318,
+          "inside_reference_cells": 32,
+          "inside_reference_fraction": 0.004372779447936594,
+          "retained_free_fraction": 0.6322792465871782,
+          "mask_file": "nav_odom_r30cm.npy",
+          "mask_sha256": "1f4dbf3935eb68cae0c2683116c8796da2ff2dfc22b4a7ef1600ffd2eaf6020e"
+        }
+      ]
+    },
+    "/wheel/odom": {
+      "grid_sha256": "ddb1373debfaac5311ee234d98800d724034b18fcea48e13d8844198db2069d0",
+      "baseline": {
+        "candidate_cells": 12769,
+        "inside_reference_cells": 584,
+        "inside_reference_fraction": 0.04573576630902968
+      },
+      "sweep": [
+        {
+          "radius_m": 0.05,
+          "candidate_cells": 11229,
+          "inside_reference_cells": 274,
+          "inside_reference_fraction": 0.02440110428355152,
+          "retained_free_fraction": 0.8793954107604355,
+          "mask_file": "wheel_odom_r05cm.npy",
+          "mask_sha256": "eabfca50ab82779ac49408c56f6310196c965974dc441dbab77c750e3d2680d6"
+        },
+        {
+          "radius_m": 0.1,
+          "candidate_cells": 10361,
+          "inside_reference_cells": 219,
+          "inside_reference_fraction": 0.021136955892288388,
+          "retained_free_fraction": 0.81141827864359,
+          "mask_file": "wheel_odom_r10cm.npy",
+          "mask_sha256": "7eb140aadef672f425327fa3c4cabb031c29391114d501dc95c65cc1ebef2974"
+        },
+        {
+          "radius_m": 0.2,
+          "candidate_cells": 9171,
+          "inside_reference_cells": 179,
+          "inside_reference_fraction": 0.019518046014611275,
+          "retained_free_fraction": 0.7182238233221082,
+          "mask_file": "wheel_odom_r20cm.npy",
+          "mask_sha256": "46de3e8c9b72ffdb375374dd5ce35de69665b30625be14ee66e46a8a245834fa"
+        },
+        {
+          "radius_m": 0.3,
+          "candidate_cells": 8106,
+          "inside_reference_cells": 1,
+          "inside_reference_fraction": 0.0001233654083395016,
+          "retained_free_fraction": 0.634818701542799,
+          "mask_file": "wheel_odom_r30cm.npy",
+          "mask_sha256": "2aacf88ed364a0b5db28ffcfa0ca81e38703a847c00a99449a65c6f362a5be97"
+        }
+      ]
+    },
+    "/ground_truth/odom": {
+      "grid_sha256": "fe40f0d465f2d16e300e2ce960282e3883484f4bb6d8f7ef50225e91f44421cb",
+      "baseline": {
+        "candidate_cells": 11851,
+        "inside_reference_cells": 186,
+        "inside_reference_fraction": 0.015694878069361234
+      },
+      "sweep": [
+        {
+          "radius_m": 0.05,
+          "candidate_cells": 10867,
+          "inside_reference_cells": 9,
+          "inside_reference_fraction": 0.000828195454127174,
+          "retained_free_fraction": 0.9169690321491857,
+          "mask_file": "ground_truth_odom_r05cm.npy",
+          "mask_sha256": "e88d39d7b7c4c67027b513be76e9a3c3e24a1a2c3bc6ed74b0e9fd5430a97a08"
+        },
+        {
+          "radius_m": 0.1,
+          "candidate_cells": 10319,
+          "inside_reference_cells": 0,
+          "inside_reference_fraction": 0.0,
+          "retained_free_fraction": 0.8707282085899924,
+          "mask_file": "ground_truth_odom_r10cm.npy",
+          "mask_sha256": "1a58136a5b6069c6ac9e12b34607f38b3b4b366dc1b538ae52a38292bc23dd40"
+        },
+        {
+          "radius_m": 0.2,
+          "candidate_cells": 9261,
+          "inside_reference_cells": 0,
+          "inside_reference_fraction": 0.0,
+          "retained_free_fraction": 0.7814530419373893,
+          "mask_file": "ground_truth_odom_r20cm.npy",
+          "mask_sha256": "3516248ebb054d152dd637ca8c08ded9f25dc483f9ecd936ccedb98e6e42176d"
+        },
+        {
+          "radius_m": 0.3,
+          "candidate_cells": 8209,
+          "inside_reference_cells": 0,
+          "inside_reference_fraction": 0.0,
+          "retained_free_fraction": 0.6926841616741203,
+          "mask_file": "ground_truth_odom_r30cm.npy",
+          "mask_sha256": "4466f9efaa52cc6fd37af25c06f4d772d40c21dfe6a2d1eb133fb9786873136f"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Free candidates require exported integer occupancy score 0..34; rounded score 35 is blocked to avoid accepting values above the original 0.35 cutoff. Thus baseline counts can differ from the unquantized map report. Unknown, ambiguous, occupied and outside are blocked; reference geometry is evaluation-only.",
+    "Distance to nearest blocked-cell center minus half cell diagonal is a lower bound to the union of blocked cell squares, not true obstacle distance.",
+    "Reference interior counts use static collision geometry and original center-based interior definition; dynamic obstacle and real robot footprint not evaluated.",
+    "Fixed sensitivity sweep on previously examined data; no radius selected for deployment, no independent generalization or calibrated safety probability."
+  ]
+}
